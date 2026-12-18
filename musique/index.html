@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecteur Musique</title>
+<style>
+/* Sombre par défaut, clair avec :root.light. Texte et fond toujours fixés ensemble. */
+:root { --bg:#0e0e12; --panel:#1c1c26; --text:#f5ecd6; --muted:#c7bfa8; --border:#3a3a48; --accent:#1fd6c5; }
+:root.light { --bg:#efe6d2; --panel:#fffaf0; --text:#1a1a1f; --muted:#4a4438; --border:#c9bfa6; --accent:#0a7d72; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Georgia, serif; line-height: 1.5; }
+.pagehdr { padding: 1.1rem 1rem; text-align: center; color: #fff; background: linear-gradient(135deg, #8a5d00, #b3001b);
+  text-shadow: 0 2px 6px rgba(0,0,0,.8); border-bottom: 3px solid var(--border); }
+.pagehdr h1 { margin: 0; font-size: 1.6rem; }
+.pagehdr .sub { font-size: .95rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.card { margin: 0; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: .5rem .6rem .6rem; }
+.card .ic { font-size: 2rem; text-align: center; color: var(--accent); }
+.card audio { width: 100%; }
+.card figcaption { font-size: .85rem; margin-top: .3rem; }
+.card .meta { display: block; color: var(--muted); font-size: .78rem; }
+</style>
+</head>
+<body>
+<link rel="stylesheet" href="../menus-pascal.css"><script src="../menus-pascal.js"></script>
+<header class="pagehdr"><h1>♫ Lecteur Musique</h1><div class="sub">9 morceaux · lecture au clic, rien ne se charge avant</div></header>
+<main>
+<div class="grid">
+<figure class="card"><div class="ic" aria-hidden="true">♪</div><audio controls preload="none" src="Musique%20%281%29.mp3"></audio><figcaption>Musique (1)<span class="meta">3,3 Mo</span></figcaption></figure>
+<figure class="card"><div class="ic" aria-hidden="true">♪</div><audio controls preload="none" src="Musique%20%282%29.mp3"></audio><figcaption>Musique (2)<span class="meta">4,3 Mo</span></figcaption></figure>
+<figure class="card"><div class="ic" aria-hidden="true">♪</div><audio controls preload="none" src="Musique%20%283%29.mp3"></audio><figcaption>Musique (3)<span class="meta">7,3 Mo</span></figcaption></figure>
+<figure class="card"><div class="ic" aria-hidden="true">♪</div><audio controls preload="none" src="Musique%20%284%29.mp3"></audio><figcaption>Musique (4)<span class="meta">5,7 Mo</span></figcaption></figure>
+<figure class="card"><div class="ic" aria-hidden="true">♪</div><audio controls preload="none" src="Musique%20%285%29.mp3"></audio><figcaption>Musique (5)<span class="meta">5,5 Mo</span></figcaption></figure>
+<figure class="card"><div class="ic" aria-hidden="true">♪</div><audio controls preload="none" src="Musique%20%286%29.mp3"></audio><figcaption>Musique (6)<span class="meta">9,1 Mo</span></figcaption></figure>
+<figure class="card"><div class="ic" aria-hidden="true">♪</div><audio controls preload="none" src="Musique%20%287%29.mp3"></audio><figcaption>Musique (7)<span class="meta">10,2 Mo</span></figcaption></figure>
+<figure class="card"><div class="ic" aria-hidden="true">♪</div><audio controls preload="none" src="Musique%20%288%29.mp3"></audio><figcaption>Musique (8)<span class="meta">5,1 Mo</span></figcaption></figure>
+<figure class="card"><div class="ic" aria-hidden="true">♪</div><audio controls preload="none" src="Musique%20%289%29.mp3"></audio><figcaption>Musique (9)<span class="meta">3,9 Mo</span></figcaption></figure>
+</div>
+</main>
+<script>
+/* Un seul morceau à la fois : lancer une piste met les autres en pause */
+document.addEventListener("play", function (e) {
+  document.querySelectorAll("audio").forEach(function (a) { if (a !== e.target) a.pause(); });
+}, true);
+</script>
+</body>
+</html>

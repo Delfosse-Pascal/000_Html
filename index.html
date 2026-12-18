@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateurs CSS — Outils CSS gratuits en ligne | CSSTools.io</title>
+  <meta name="description" content="Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, ombres, filtres, clip-paths et effets de glassmorphism.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="index.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="es" href="https://csstools.io/es">
+  <link rel="alternate" hreflang="pt-BR" href="https://csstools.io/pt-br">
+  <link rel="alternate" hreflang="zh" href="https://csstools.io/zh">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Générateurs CSS — Outils CSS gratuits en ligne | CSSTools.io">
+  <meta property="og:description" content="Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, ombres, filtres, clip-paths et effets de glassmorphism.">
+  <meta property="og:image" content="https://csstools.io/MetaImage.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csstools.io/">
+  <meta property="og:site_name" content="CSSTools.io">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Générateurs CSS — Outils CSS gratuits en ligne | CSSTools.io">
+  <meta name="twitter:description" content="Outils CSS en ligne pour développeurs et designers. Générez instantanément des dégradés, ombres, filtres, clip-paths et effets de glassmorphism.">
+  <meta name="twitter:image" content="https://csstools.io/MetaImage.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Performance -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link href="fonts.css" rel="stylesheet">
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "CSSTools.io",
+    "url": "https://csstools.io/",
+    "description": "Online CSS tools for developers and designers.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://csstools.io/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "CSS Generator Tools",
+    "description": "Free online CSS generator tools for developers and designers.",
+    "url": "https://csstools.io/",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "CSS Gradient Generator", "url": "https://csstools.io/gradient" },
+      { "@type": "ListItem", "position": 2, "name": "CSS Box Shadow Generator", "url": "https://csstools.io/box-shadow" },
+      { "@type": "ListItem", "position": 3, "name": "Glassmorphism Generator", "url": "https://csstools.io/glassmorphism" },
+      { "@type": "ListItem", "position": 4, "name": "CSS Text Shadow Generator", "url": "https://csstools.io/text-shadow" },
+      { "@type": "ListItem", "position": 5, "name": "CSS Filter Generator", "url": "https://csstools.io/css-filter" },
+      { "@type": "ListItem", "position": 6, "name": "CSS Clip Path Generator", "url": "https://csstools.io/clip-path" },
+      { "@type": "ListItem", "position": 7, "name": "CSS Gradient Border Generator", "url": "https://csstools.io/gradient-border" },
+      { "@type": "ListItem", "position": 8, "name": "CSS Drop Shadow Generator", "url": "https://csstools.io/drop-shadow" },
+      { "@type": "ListItem", "position": 9, "name": "CSS Animation Generator", "url": "https://csstools.io/animations" },
+      { "@type": "ListItem", "position": 10, "name": "CSS Grid Generator", "url": "https://csstools.io/grid-generator" }
+    ]
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28;
+      --border: #2a2a3d; --text: #f0f0ff; --muted: #7070a0;
+      --accent: #7c6fff; --accent2: #ff6fb0;
+      --font: 'Syne', sans-serif; --mono: 'DM Mono', monospace;
+    }
+
+    /* Light Theme */
+    :root.light {
+      --bg: #f5f5f8; --surface: #ffffff; --surface2: #eeeef2;
+      --border: #d8d8e4; --text: #1a1a2e; --muted: #6a6a8a;
+      --accent: #6c5ce7; --accent2: #e84393;
+    }
+
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+
+    /* Skip Link for Accessibility */
+    .skip-link {
+      position: absolute; top: -40px; left: 0; background: var(--accent); color: #fff;
+      padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 0.8rem;
+      z-index: 1000; border-radius: 0 0 8px 0; transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* Header */
+    header { padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; transition: background 0.3s; }
+    :root.light header { background: rgba(255,255,255,0.88); }
+    .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+    nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); transition: all 0.18s; letter-spacing: 0.04em; }
+    .nav-link:hover { color: var(--text); border-color: var(--accent); }
+    .nav-link.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+
+    /* Header Right */
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    .badge { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+
+    /* Theme Toggle */
+    .theme-toggle { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all 0.2s; flex-shrink: 0; }
+    .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    :root.light .theme-toggle .icon-sun { display: block; }
+    :root.light .theme-toggle .icon-moon { display: none; }
+
+    /* HERO */
+    .hero { text-align: center; padding: 100px 32px 80px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(124,111,255,0.12), transparent); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; top: 50%; left: 50%; width: 600px; height: 600px; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255,111,176,0.06), transparent 60%); pointer-events: none; }
+    .hero-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 32px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent)); }
+    .hero-eyebrow::after { background: linear-gradient(90deg, var(--accent), transparent); }
+    .hero h1 { font-size: clamp(2.4rem, 5.5vw, 3.8rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 22px; position: relative; }
+    .hero h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1.05rem; color: var(--muted); max-width: 540px; margin: 0 auto 40px; line-height: 1.75; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-family: var(--font); font-size: 0.85rem; font-weight: 700; padding: 13px 30px; border-radius: 12px; border: none; cursor: pointer; text-decoration: none; transition: all 0.2s; letter-spacing: 0.03em; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 20px rgba(124,111,255,0.25); }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,111,255,0.35); }
+    .btn-secondary { background: var(--surface2); color: var(--text); font-family: var(--font); font-size: 0.85rem; font-weight: 700; padding: 13px 30px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; text-decoration: none; transition: all 0.2s; letter-spacing: 0.03em; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* SEARCH */
+    .hero-search-wrap { max-width: 560px; margin: 0 auto 20px; position: relative; z-index: 10; }
+    .hero-search { position: relative; }
+    .hero-search input { width: 100%; padding: 15px 52px 15px 50px; font-size: 1rem; font-family: var(--font); background: var(--surface2); color: var(--text); border: 1.5px solid var(--border); border-radius: 16px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    .hero-search input::placeholder { color: var(--muted); }
+    .hero-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,111,255,0.15); }
+    .hero-search-icon { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1.1rem; pointer-events: none; }
+    .hero-search-kbd { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 0.7rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; font-family: var(--mono); pointer-events: none; transition: opacity 0.2s; }
+    .hero-search input:focus ~ .hero-search-kbd { opacity: 0; }
+    .search-dropdown { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.3); z-index: 100; }
+    .search-dropdown.visible { display: block; }
+    .sd-item { display: flex; align-items: center; gap: 12px; padding: 11px 16px; text-decoration: none; color: var(--text); transition: background 0.15s; }
+    .sd-item:hover, .sd-item.focused { background: var(--surface); }
+    .sd-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+    .sd-name { font-size: 0.88rem; font-weight: 700; }
+    .sd-name mark { background: none; color: var(--accent); font-weight: 800; }
+    .sd-desc { font-size: 0.75rem; color: var(--muted); }
+    .sd-empty { padding: 18px 16px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+    .search-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
+    .search-chip { font-size: 0.75rem; font-weight: 600; padding: 5px 13px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); color: var(--muted); cursor: pointer; transition: all 0.15s; font-family: var(--font); }
+    .search-chip:hover { border-color: var(--accent); color: var(--accent); background: rgba(124,111,255,0.08); }
+    .hero-tool-count { font-size: 0.82rem; color: var(--muted); margin-bottom: 28px; }
+
+    /* STATS */
+    .stats { display: flex; justify-content: center; gap: 0; padding: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
+    .stat { text-align: center; padding: 28px 48px; position: relative; }
+    .stat:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 50%; height: 36px; width: 1px; background: var(--border); transform: translateY(-50%); }
+    .stat-num { font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; letter-spacing: 0.06em; margin-top: 4px; }
+
+    /* TOOLS */
+    .section { padding: 72px 32px; max-width: 1100px; margin: 0 auto; width: 100%; }
+    .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; gap: 16px; flex-wrap: wrap; }
+    .section-title { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { font-size: 0.88rem; color: var(--muted); }
+    .faq-list { max-width: 820px; margin: 0 auto; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface); overflow: hidden; }
+    .faq-item summary { cursor: pointer; padding: 16px 20px; font-size: 0.95rem; font-weight: 700; color: var(--text); list-style: none; position: relative; padding-right: 48px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--accent); font-weight: 400; transition: transform 0.2s; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-body { padding: 0 20px 18px; border-top: 1px solid var(--border); padding-top: 16px; }
+    .faq-body p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.75; }
+    .faq-body code { font-family: var(--mono); background: var(--surface2); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+    .faq-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .faq-body strong { color: var(--text); }
+    .section-badge { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: rgba(124,111,255,0.1); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+    /* ── Tool card: horizontal layout ── */
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.22s, box-shadow 0.22s, transform 0.22s;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      position: relative;
+    }
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--tc-accent, var(--accent));
+      opacity: 0;
+      transition: opacity 0.22s;
+      border-radius: 14px 0 0 14px;
+    }
+    .tool-card:hover {
+      border-color: var(--tc-accent, var(--accent));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px color-mix(in srgb, var(--tc-accent, var(--accent)) 18%, transparent);
+    }
+    .tool-card:hover::before { opacity: 1; }
+    /* Visual icon panel */
+    .tool-visual {
+      width: 88px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: color-mix(in srgb, var(--tc-accent, var(--accent)) 9%, var(--surface2));
+      border-right: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.22s;
+    }
+    .tool-card:hover .tool-visual {
+      background: color-mix(in srgb, var(--tc-accent, var(--accent)) 16%, var(--surface2));
+    }
+    .tool-visual-inner {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      background: color-mix(in srgb, var(--tc-accent, var(--accent)) 15%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--tc-accent, var(--accent)) 25%, transparent);
+      transition: transform 0.22s, background 0.22s;
+      position: relative;
+      z-index: 1;
+    }
+    .tool-card:hover .tool-visual-inner {
+      transform: scale(1.08);
+      background: color-mix(in srgb, var(--tc-accent, var(--accent)) 22%, var(--surface));
+    }
+    /* Body */
+    .tool-body {
+      padding: 16px 18px 16px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .tool-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+    .tool-tag {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tc-accent, var(--accent));
+      background: color-mix(in srgb, var(--tc-accent, var(--accent)) 12%, transparent);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .tool-body h3 { font-size: 0.9rem; font-weight: 800; margin-bottom: 5px; line-height: 1.3; letter-spacing: -0.01em; }
+    .tool-body p { font-size: 0.76rem; color: var(--muted); line-height: 1.6; flex: 1; margin: 0; }
+    .tool-snippet {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--tc-accent, var(--accent));
+      background: color-mix(in srgb, var(--tc-accent, var(--accent)) 7%, var(--bg));
+      border: 1px solid color-mix(in srgb, var(--tc-accent, var(--accent)) 18%, transparent);
+      border-radius: 5px;
+      padding: 4px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+    .tool-card:hover .tool-snippet { opacity: 1; }
+    .tool-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--tc-accent, var(--accent));
+      transition: gap 0.15s;
+    }
+    .tool-link::after { content: '→'; transition: transform 0.15s; }
+    .tool-card:hover .tool-link::after { transform: translateX(3px); }
+    /* Category accent colours */
+    .tc-purple  { --tc-accent: #7c6fff; }
+    .tc-pink    { --tc-accent: #ff6fb0; }
+    .tc-cyan    { --tc-accent: #06b6d4; }
+    .tc-green   { --tc-accent: #22c55e; }
+    .tc-amber   { --tc-accent: #f59e0b; }
+    .tc-blue    { --tc-accent: #3b82f6; }
+    .tc-violet  { --tc-accent: #a855f7; }
+    .tc-rose    { --tc-accent: #f43f5e; }
+    .tc-teal    { --tc-accent: #14b8a6; }
+    .tc-indigo  { --tc-accent: #6366f1; }
+    .tc-sky     { --tc-accent: #0ea5e9; }
+    .tc-lime    { --tc-accent: #84cc16; }
+    .tc-orange  { --tc-accent: #f97316; }
+    :root.light .tc-purple  { --tc-accent: #6c5ce7; }
+    :root.light .tc-pink    { --tc-accent: #db2777; }
+    :root.light .tc-cyan    { --tc-accent: #0891b2; }
+    :root.light .tc-green   { --tc-accent: #16a34a; }
+    :root.light .tc-amber   { --tc-accent: #d97706; }
+    :root.light .tc-blue    { --tc-accent: #2563eb; }
+    :root.light .tc-violet  { --tc-accent: #7c3aed; }
+    :root.light .tc-rose    { --tc-accent: #e11d48; }
+    :root.light .tc-teal    { --tc-accent: #0d9488; }
+    :root.light .tc-indigo  { --tc-accent: #4f46e5; }
+    :root.light .tc-sky     { --tc-accent: #0284c7; }
+    :root.light .tc-lime    { --tc-accent: #65a30d; }
+    :root.light .tc-orange  { --tc-accent: #ea580c; }
+    @media (max-width: 480px) {
+      .tools-grid { grid-template-columns: 1fr; }
+      .tool-visual { width: 72px; }
+      .tool-visual-inner { width: 44px; height: 44px; font-size: 1.1rem; }
+    }
+
+    /* WHY */
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .why-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px; transition: all 0.2s; }
+    .why-card:hover { border-color: rgba(124,111,255,0.3); }
+    .why-icon { font-size: 1.5rem; margin-bottom: 14px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(124,111,255,0.08); border-radius: 12px; }
+    .why-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
+    .why-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+
+    /* BLOG PREVIEW */
+    .blog-preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .blog-preview-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; text-decoration: none; color: var(--text); transition: all 0.22s; display: flex; flex-direction: column; }
+    .blog-preview-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 36px rgba(124,111,255,0.1); }
+    .bp-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .bp-cat { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: rgba(124,111,255,0.1); padding: 3px 8px; border-radius: 5px; }
+    .bp-date { font-size: 0.68rem; color: var(--muted); }
+    .blog-preview-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; line-height: 1.35; }
+    .blog-preview-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; flex: 1; }
+    .bp-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 14px; font-size: 0.75rem; font-weight: 700; color: var(--accent); }
+    .bp-link::after { content: '→'; }
+    .view-all-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700; color: var(--accent); text-decoration: none; transition: gap 0.15s; }
+    .view-all-link:hover { gap: 10px; }
+    .view-all-link::after { content: '→'; }
+
+    /* INFO */
+    .info-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 64px 32px; }
+    .info-inner { max-width: 1100px; margin: 0 auto; }
+    .info-inner h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+    .info-inner p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 760px; margin-bottom: 14px; }
+    .info-inner h3 { font-size: 1rem; font-weight: 700; margin: 28px 0 10px; color: var(--text); }
+    .info-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* FOOTER */
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 32px 24px; margin-top: auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 36px; }
+    .f-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 10px; }
+    .footer-brand p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; max-width: 240px; }
+    .footer-col h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+    .footer-links a { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 600; opacity: 0.7; transition: opacity 0.15s; }
+    .footer-links a:hover { opacity: 1; }
+    .tool-icon { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .icon-gradient { background: linear-gradient(135deg, #7c6fff, #ff6fb0); }
+    .icon-shadow { background: linear-gradient(135deg, #1c1c28, #3a3a5c); border: 1px solid #3a3a5c; }
+    .icon-glass { background: linear-gradient(135deg, rgba(124,111,255,0.25), rgba(255,111,176,0.25)); border: 1px solid rgba(255,255,255,0.15); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom span { font-size: 0.72rem; color: var(--muted); }
+    .footer-legal { display: flex; gap: 16px; }
+    .footer-legal a { font-size: 0.72rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .footer-legal a:hover { color: var(--text); }
+
+    /* Animations */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes home-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.94); } }
+    .hero { animation: fadeUp 0.6s ease both; }
+    .tool-card { animation: fadeUp 0.5s ease both; }
+    .tool-card:nth-child(1)  { animation-delay: 0.04s; }
+    .tool-card:nth-child(2)  { animation-delay: 0.08s; }
+    .tool-card:nth-child(3)  { animation-delay: 0.12s; }
+    .tool-card:nth-child(4)  { animation-delay: 0.16s; }
+    .tool-card:nth-child(5)  { animation-delay: 0.20s; }
+    .tool-card:nth-child(6)  { animation-delay: 0.24s; }
+    .tool-card:nth-child(7)  { animation-delay: 0.28s; }
+    .tool-card:nth-child(8)  { animation-delay: 0.32s; }
+    .tool-card:nth-child(9)  { animation-delay: 0.36s; }
+    .tool-card:nth-child(10) { animation-delay: 0.40s; }
+    .tool-card:nth-child(11) { animation-delay: 0.44s; }
+    .tool-card:nth-child(12) { animation-delay: 0.48s; }
+    .tool-card:nth-child(13) { animation-delay: 0.52s; }
+    .tool-card:nth-child(14) { animation-delay: 0.56s; }
+    .tool-card:nth-child(15) { animation-delay: 0.60s; }
+    .why-card { animation: fadeUp 0.5s ease both; }
+    .why-card:nth-child(1) { animation-delay: 0.1s; }
+    .why-card:nth-child(2) { animation-delay: 0.15s; }
+    .why-card:nth-child(3) { animation-delay: 0.2s; }
+    .why-card:nth-child(4) { animation-delay: 0.25s; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header { padding: 14px 18px; }
+      nav { gap: 4px; }
+      .nav-link { font-size: 0.65rem; padding: 6px 10px; }
+      .badge { display: none; }
+      .hero { padding: 60px 20px 50px; }
+      .stats { flex-wrap: wrap; }
+      .stat { padding: 20px 32px; }
+      .stat:not(:last-child)::after { display: none; }
+      .section { padding: 48px 18px; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .blog-preview-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 480px) {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+  
+    /* Hamburger nav (responsive) */
+    .nav-hamburger { display: none; background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; padding: 0; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all 0.2s; }
+    .nav-hamburger:hover { border-color: var(--accent); }
+    .nav-hamburger span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    @media (max-width: 860px) {
+      header { flex-wrap: nowrap !important; gap: 10px !important; position: relative; }
+      .nav-hamburger { display: flex; }
+      nav { position: absolute; top: 100%; right: 0; left: 0; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 16px 16px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+      nav.mobile-open { max-height: 80vh; overflow-y: auto; }
+      nav .nav-link { width: 100%; text-align: left; padding: 12px 14px !important; font-size: 0.85rem !important; border: none !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; }
+      nav .nav-link:last-of-type { border-bottom: none !important; }
+      nav .nav-link.active, nav .nav-link[aria-current=page] { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff !important; border-color: transparent !important; }
+      .theme-toggle { margin: 12px 0 0 !important; align-self: flex-start; }
+    }
+
+  
+  /* ── Sidebar nav ──────────────────────────────── */
+  :root { --sb-w: 240px; }
+  #navSidebar {
+    position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;
+    height: 100vh !important; width: var(--sb-w) !important; max-height: 100vh !important;
+    background: var(--surface) !important; border-right: 1px solid var(--border) !important;
+    border-bottom: none !important; padding: 0 !important;
+    display: flex !important; flex-direction: column !important; z-index: 200;
+    transform: translateX(calc(-1 * var(--sb-w)));
+    transition: transform 0.28s cubic-bezier(.4,0,.2,1) !important; overflow: hidden !important;
+  }
+  body.sb-open #navSidebar { transform: translateX(0); }
+  #sbTab {
+    position: fixed; top: 16px; right: 16px; z-index: 201;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    width: 44px; height: 44px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  #sbTab:hover { background: var(--surface); border-color: var(--accent); box-shadow: 0 2px 12px rgba(124,111,255,0.3); }
+  #sbTab .hb { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s, width .25s; }
+  body.sb-open #sbTab .hb:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.sb-open #sbTab .hb:nth-child(2) { opacity: 0; width: 0; }
+  body.sb-open #sbTab .hb:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border); min-height: 58px; flex-shrink: 0; }
+  .sb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; white-space: nowrap; }
+  .sb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+
+  .sb-body { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 8px 0; }
+  .sb-body::-webkit-scrollbar { width: 3px; }
+  .sb-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .sb-section-label { font-size: .58rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 4px; }
+  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 16px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 600; font-family: var(--font); transition: all .15s; white-space: nowrap; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: var(--surface2); }
+  .sb-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+  .sb-icon { width: 22px; height: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; border-radius: 5px; background: var(--surface2); transition: background .15s; }
+  .sb-link.active .sb-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .sb-link:hover .sb-icon { background: var(--border); }
+  .sb-footer { border-top: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sb-footer-label { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .sb-theme-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: all .2s; }
+  .sb-theme-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+  .sb-theme-btn .icon-sun { display: none; }
+  .sb-theme-btn .icon-moon { display: inline; }
+  :root.light .sb-theme-btn .icon-sun { display: inline; }
+  :root.light .sb-theme-btn .icon-moon { display: none; }
+  #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 199; }
+  #sbOverlay.visible { display: block; }
+  #sbTopBar { display: none; position: sticky; top: 0; z-index: 210; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; height: 52px; align-items: center; justify-content: space-between; }
+  :root.light #sbTopBar { background: rgba(255,255,255,.92); }
+  .sbtb-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  .sbtb-logo span { font-weight: 400; -webkit-text-fill-color: #7070a0; }
+  .sbtb-right { display: flex; gap: 8px; align-items: center; }
+  .sb-open-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: all .2s; padding: 0; }
+  .sb-open-btn span { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+  body { transition: padding-left 0.28s cubic-bezier(.4,0,.2,1); }
+  body.sb-open { padding-left: var(--sb-w); }
+  @media (max-width: 768px) {
+    body, body.sb-open { padding-left: 0 !important; }
+    #sbTopBar { display: flex; }
+    #sbTab { display: none; }
+    #navSidebar { width: var(--sb-w) !important; transform: translateX(calc(-1 * var(--sb-w))) !important; }
+    body.sb-open #navSidebar { transform: translateX(0) !important; }
+  }
+</style>
+  <meta name="keywords" content="css generator, css tools, gradient generator, box shadow generator, glassmorphism generator, css code generator online">
+
+
+  <style>
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-opt {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+      border-radius: 6px; text-decoration: none;
+      color: var(--muted); border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--font);
+    }
+    .lang-opt:hover { border-color: var(--border); color: var(--text); }
+    .lang-opt.active { 
+      background: var(--accent); color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+  <!-- Google AdSense -->
+<style id="fr-contraste">
+/* fr-contraste : correctifs de lisibilité (WCAG AA ≥ 4.5:1 texte, ≥ 3:1 grand texte/icônes), thèmes sombre ET clair.
+   Injecté en fin de <head> de chaque tiroir par make_drawers.py. Ne touche aucun texte ni code, seulement des couleurs.
+   Aperçus produits par les outils (#previewBox…) exclus : leurs couleurs sont le résultat de l'outil. */
+
+/* 1. Palette partagée : texte atténué et accent, au plus près des couleurs d'origine */
+:root { --muted: #9191b6 !important; --accent: #9085ff !important; }            /* sombre : 3.6–4.25 -> ≥ 4.6 */
+:root.light, .light { --muted: #636380 !important; --accent: #6153d0 !important; } /* clair : 4.2–4.49 -> ≥ 4.6 */
+
+/* 2. Texte blanc sur fond accent (uni ou dégradé accent -> rose) : accent éclairci trop clair pour un fond, rose d'origine
+      trop clair pour du blanc -> variables redéfinies localement sur ces seuls éléments (fond et texte fixés ensemble) */
+:is(.skip-link, .lang-opt.active, .copy-btn:not(.copied), .code-tab.active, .type-tab.active, .preset-btn.active,
+  .preview-btn.primary, .layer-btn, .shape-tab.active, .opt-btn.active, .format-tab.active, .anim-btn.active,
+  .shape-btn.active, .filter-btn.active, .filter-tag.active, .pane-btn.accent, .convert-btn, .direction-btn.active,
+  .validate-btn, .run-btn, .btn-primary, .ct-continue) {
+  --accent: #6e63e3 !important; --accent2: #b8507f !important;
+}
+:root.light :is(.skip-link, .lang-opt.active, .copy-btn:not(.copied), .code-tab.active, .type-tab.active, .preset-btn.active,
+  .preview-btn.primary, .layer-btn, .shape-tab.active, .opt-btn.active, .format-tab.active, .anim-btn.active,
+  .shape-btn.active, .filter-btn.active, .filter-tag.active, .pane-btn.accent, .convert-btn, .direction-btn.active,
+  .validate-btn, .run-btn, .btn-primary, .ct-continue) {
+  --accent: #6153d0 !important; --accent2: #cc3b81 !important;
+}
+:is(button, .copy-btn).copied { color: #ffffff !important; background: #1e8549 !important; }  /* « Copié ! » vert : 2.1 -> 4.7 */
+.lang-badge { color: #ffffff !important; background: linear-gradient(135deg, #c2410c, #b91c1c) !important; }
+
+/* 3. Pictos décoratifs et étiquettes posés sur un dégradé : glyphe blanc + ombre portée (fond dégradé, cf. règle) */
+.tool-icon[class*="icon-"] { box-shadow: inset 0 0 0 40px rgba(0, 0, 0, .4) !important; }  /* voile sous le glyphe */
+.tool-icon[class*="icon-"], .bg-preset { color: #ffffff !important; text-shadow: 0 0 2px rgba(0, 0, 0, .9), 0 1px 3px rgba(0, 0, 0, .7) !important; }
+
+/* 3b. Logo : « Tools » codé en dur à #7070a0 */
+.logo > span, .sb-logo > span { -webkit-text-fill-color: var(--muted) !important; }
+
+/* 4. Pastille de notification et étiquettes posées sur les nuances */
+.ctn-dot { color: #0a0a0f !important; }
+.color-tag { color: #ffffff !important; background-color: rgba(0, 0, 0, .72) !important; }
+
+/* 5. Liens sans style du contenu (bleu par défaut illisible sur fond sombre) */
+:root:not(.light) :is(p, li, td, dd, .faq-a, .faq-body) a:not([class]) { color: #9085ff !important; }
+
+/* 6. Blocs de code en thème clair : couleur pastel prévue pour le sombre -> encre foncée + fond clair explicites */
+:root.light :is(pre, .code-block):not(#previewBox *) { color: #2f2c6e !important; background-color: #f2f2f7 !important; }
+
+/* 7. Libellés posés sur l'aperçu sombre (ce ne sont pas des résultats) */
+.preview-label, .preview-state-label { color: rgba(255, 255, 255, .78) !important; }
+
+/* 8. Accueil : couleurs des cartes d'outils, version foncée en thème clair, éclaircie pour l'indigo en sombre */
+.tc-indigo { --tc-accent: #818cf8 !important; }
+:root.light .tc-cyan { --tc-accent: #0e7490 !important; }
+:root.light .tc-green { --tc-accent: #15803d !important; }
+:root.light .tc-amber { --tc-accent: #b45309 !important; }
+:root.light .tc-teal { --tc-accent: #0f766e !important; }
+:root.light .tc-sky { --tc-accent: #0369a1 !important; }
+:root.light .tc-lime { --tc-accent: #4d7c0f !important; }
+:root.light .tc-orange { --tc-accent: #c2410c !important; }
+:root.light .tc-indigo { --tc-accent: #4f46e5 !important; }
+:root.light .tc-purple { --tc-accent: #6153d0 !important; }
+
+/* 9. Tableau « animations » : couleurs en ligne prévues pour le sombre */
+:root.light td[style*="#2ecc71"] { color: #1e7b45 !important; }
+:root.light td[style*="#f7c948"] { color: #8a6100 !important; }
+:root.light td[style*="#e74c3c"] { color: #b52a1c !important; }
+
+/* 10. Pictogrammes de couleur de la barre latérale (la couleur EST l'information) : contour pour rester visibles (≥ 3:1) */
+:root:not(.light) .sb-icon { -webkit-text-stroke: 1px rgba(255, 255, 255, .6); }
+:root.light .sb-icon { -webkit-text-stroke: 1px rgba(0, 0, 0, .5); }
+
+/* 11. Blog : sélecteur de langue du menu latéral sans style (bleu lien par défaut) */
+#navSidebar div:not(.lang-switcher) > a.lang-opt { color: #9191b6 !important; }
+#navSidebar div:not(.lang-switcher) > a.lang-opt.active { color: #f0f0ff !important; font-weight: 700; }
+:root.light #navSidebar div:not(.lang-switcher) > a.lang-opt { color: #636380 !important; }
+:root.light #navSidebar div:not(.lang-switcher) > a.lang-opt.active { color: #1a1a2e !important; }
+</style>
+</head>
+<body>
+<link rel="stylesheet" href="menus-pascal.css"><script src="menus-pascal.js"></script>
+
+  <div id="sbOverlay" onclick="sbClose()"></div>
+  <nav id="navSidebar" aria-label="Navigation principale">
+    <div class="sb-head">
+      <a href="index.html" class="sb-logo">CSS<span>Tools</span>.io</a>
+    </div>
+
+  <div class="lang-switcher" data-lang-init="" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
+    <a href="index.html" class="lang-opt active">EN</a>
+    <a href="https://csstools.io/es" class="lang-opt">ES</a>
+    <a href="https://csstools.io/pt-br" class="lang-opt">PT</a>
+    <a href="https://csstools.io/zh" class="lang-opt">ZH</a>
+  </div>
+        <div class="sb-body">
+      <div class="sb-section-label">Générateurs</div>
+      <a href="gradient/gradient.html" class="sb-link" data-path="/gradient"><span class="sb-icon">◈</span><span>Dégradé</span></a>
+      <a href="gradient-border/gradient-border.html" class="sb-link" data-path="/gradient-border"><span class="sb-icon">▥</span><span>Bordure dégradée</span></a>
+      <a href="gradient-text/gradient-text.html" class="sb-link" data-path="/gradient-text"><span class="sb-icon">A</span><span>Texte dégradé</span></a>
+      <a href="neon-text/neon-text.html" class="sb-link" data-path="/neon-text"><span class="sb-icon">✦</span><span>Texte néon</span></a>
+      <a href="box-shadow/box-shadow.html" class="sb-link" data-path="/box-shadow"><span class="sb-icon">▣</span><span>Box Shadow</span></a>
+      <a href="drop-shadow/drop-shadow.html" class="sb-link" data-path="/drop-shadow"><span class="sb-icon">◑</span><span>Drop Shadow</span></a>
+      <a href="text-shadow/text-shadow.html" class="sb-link" data-path="/text-shadow"><span class="sb-icon">T</span><span>Text Shadow</span></a>
+      <a href="glassmorphism/glassmorphism.html" class="sb-link" data-path="/glassmorphism"><span class="sb-icon">◻</span><span>Glassmorphism</span></a>
+      <a href="neumorphism/neumorphism.html" class="sb-link" data-path="/neumorphism"><span class="sb-icon">⬟</span><span>Neumorphism</span></a>
+      <a href="css-filter/css-filter.html" class="sb-link" data-path="/css-filter"><span class="sb-icon">◐</span><span>Filtres CSS</span></a>
+      <a href="clip-path/clip-path.html" class="sb-link" data-path="/clip-path"><span class="sb-icon">⬡</span><span>Clip Path</span></a>
+      <a href="animations/animations.html" class="sb-link" data-path="/animations"><span class="sb-icon">▶</span><span>Animations</span></a>
+      <a href="css-transition/css-transition.html" class="sb-link" data-path="/css-transition"><span class="sb-icon">⇢</span><span>Transitions CSS</span></a>
+      <a href="cubic-bezier/cubic-bezier.html" class="sb-link" data-path="/cubic-bezier"><span class="sb-icon">∿</span><span>Cubic Bezier</span></a>
+      <a href="css-pattern/css-pattern.html" class="sb-link" data-path="/css-pattern"><span class="sb-icon">⊹</span><span>Motifs CSS</span></a>
+      <a href="scrollbar/scrollbar.html" class="sb-link" data-path="/scrollbar"><span class="sb-icon">⫿</span><span>Barre de défilement</span></a>
+      <a href="css-triangle/css-triangle.html" class="sb-link" data-path="/css-triangle"><span class="sb-icon">▲</span><span>Triangles CSS</span></a>
+      <a href="css-tooltip/css-tooltip.html" class="sb-link" data-path="/css-tooltip"><span class="sb-icon">💬</span><span>Infobulles CSS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Mise en page &amp; interface</div>
+      <a href="grid-generator/grid-generator.html" class="sb-link" data-path="/grid-generator"><span class="sb-icon">⊞</span><span>Générateur de grille</span></a>
+      <a href="border-radius/border-radius.html" class="sb-link" data-path="/border-radius"><span class="sb-icon">▢</span><span>Border Radius</span></a>
+      <a href="flexbox/flexbox.html" class="sb-link" data-path="/flexbox"><span class="sb-icon">⇔</span><span>Flexbox</span></a>
+      <a href="button-generator/button-generator.html" class="sb-link" data-path="/button-generator"><span class="sb-icon">⬜</span><span>Générateur de boutons</span></a>
+      <a href="css-loader/css-loader.html" class="sb-link" data-path="/css-loader"><span class="sb-icon">⟳</span><span>Loaders CSS</span></a>
+      <a href="css-transform/css-transform.html" class="sb-link" data-path="/css-transform"><span class="sb-icon">⤢</span><span>Transformations CSS</span></a>
+      <a href="color-palette/color-palette.html" class="sb-link" data-path="/color-palette"><span class="sb-icon">🎨</span><span>Palette de couleurs</span></a>
+      <a href="https://csstools.io/shades-of-blue" class="sb-link" data-path="/shades-of-blue"><span class="sb-icon" style="color:#4169E1">■</span><span>Nuances de bleu</span></a>
+      <a href="https://csstools.io/shades-of-green" class="sb-link" data-path="/shades-of-green"><span class="sb-icon" style="color:#228B22">■</span><span>Nuances de vert</span></a>
+      <a href="https://csstools.io/shades-of-red" class="sb-link" data-path="/shades-of-red"><span class="sb-icon" style="color:#DC143C">■</span><span>Nuances de rouge</span></a>
+      <a href="https://csstools.io/shades-of-purple" class="sb-link" data-path="/shades-of-purple"><span class="sb-icon" style="color:#800080">■</span><span>Nuances de violet</span></a>
+      <a href="https://csstools.io/shades-of-yellow" class="sb-link" data-path="/shades-of-yellow"><span class="sb-icon" style="color:#FFD700">■</span><span>Nuances de jaune</span></a>
+      <a href="https://csstools.io/shades-of-pink" class="sb-link" data-path="/shades-of-pink"><span class="sb-icon" style="color:#FF69B4">■</span><span>Nuances de rose</span></a>
+      <a href="https://csstools.io/shades-of-orange" class="sb-link" data-path="/shades-of-orange"><span class="sb-icon" style="color:#FF8C00">■</span><span>Nuances d'orange</span></a>
+      <a href="https://csstools.io/shades-of-gray" class="sb-link" data-path="/shades-of-gray"><span class="sb-icon" style="color:#808080">■</span><span>Nuances de gris</span></a>
+      <a href="https://csstools.io/shades-of-brown" class="sb-link" data-path="/shades-of-brown"><span class="sb-icon" style="color:#8B4513">■</span><span>Nuances de marron</span></a>
+      <a href="https://csstools.io/shades-of-black" class="sb-link" data-path="/shades-of-black"><span class="sb-icon" style="color:#000000;text-shadow:0 0 2px #9a9a9a">■</span><span>Nuances de noir</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Utilitaires</div>
+      <a href="scss-converter/scss-converter.html" class="sb-link" data-path="/scss-converter"><span class="sb-icon">↔</span><span>SCSS ↔ CSS</span></a>
+      <a href="tailwind-converter/tailwind-converter.html" class="sb-link" data-path="/tailwind-converter"><span class="sb-icon">⇄</span><span>Convertisseur Tailwind</span></a>
+      <a href="fluid-typography/fluid-typography.html" class="sb-link" data-path="/fluid-typography"><span class="sb-icon">Aa</span><span>Typographie fluide</span></a>
+      <a href="css-validator/css-validator.html" class="sb-link" data-path="/css-validator"><span class="sb-icon">✓</span><span>Validateur CSS</span></a>
+      <a href="css-minifier/css-minifier.html" class="sb-link" data-path="/css-minifier"><span class="sb-icon">⊃</span><span>Minificateur CSS</span></a>
+      <a href="html-minifier/html-minifier.html" class="sb-link" data-path="/html-minifier"><span class="sb-icon">⊂</span><span>Minificateur HTML</span></a>
+      <a href="html-viewer/html-viewer.html" class="sb-link" data-path="/html-viewer"><span class="sb-icon">▶</span><span>Visualiseur HTML</span></a>
+      <a href="https://csstools.io/reference" class="sb-link" data-path="/reference"><span class="sb-icon">§</span><span>Référence CSS</span></a>
+      <a href="js-minifier/js-minifier.html" class="sb-link" data-path="/js-minifier"><span class="sb-icon">⊄</span><span>Minificateur JS</span></a>
+      <a href="json-minifier/json-minifier.html" class="sb-link" data-path="/json-minifier"><span class="sb-icon">{ }</span><span>Minificateur JSON</span></a>
+      <a href="html-validator/html-validator.html" class="sb-link" data-path="/html-validator"><span class="sb-icon">✓</span><span>Validateur HTML</span></a>
+      <a href="js-validator/js-validator.html" class="sb-link" data-path="/js-validator"><span class="sb-icon">✓</span><span>Validateur JS</span></a>
+      <div class="sb-section-label" style="margin-top:6px">Ressources</div>
+      <a href="https://csstools.io/gradient-collection" class="sb-link" data-path="/gradient-collection"><span class="sb-icon">🎨</span><span>Dégradés</span></a>
+      <a href="https://csstools.io/blog" class="sb-link" data-path="/blog"><span class="sb-icon">📝</span><span>Blog</span></a>
+      <a href="https://csstools.io/contact" class="sb-link" data-path="/contact"><span class="sb-icon">✉</span><span>Contact</span></a>
+    </div>
+    <div class="sb-footer">
+      <span class="sb-footer-label">Thème</span>
+      <button class="sb-theme-btn" id="sbThemeBtn" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+    </div>
+  </nav>
+  <button id="sbTab" onclick="sbToggle()" aria-label="Afficher/masquer la navigation">
+    <span class="hb"></span>
+    <span class="hb"></span>
+    <span class="hb"></span>
+  </button>
+  <div id="sbTopBar">
+    <a href="index.html" class="sbtb-logo">CSS<span>Tools</span>.io</a>
+    <div class="sbtb-right">
+      <button class="sb-theme-btn" id="sbThemeBtnMobile" aria-label="Changer de thème"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+      <button class="sb-open-btn" onclick="sbToggle()" aria-label="Ouvrir la navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-eyebrow">Générateurs CSS pour les développeurs</div>
+      <h1>Générez instantanément des dégradés,<br>des <span>ombres</span> et des effets CSS</h1>
+      <p>Une collection d'outils générateurs CSS pour développeurs et designers. Créez visuellement des dégradés, des ombres, des filtres, des clip paths et des effets de verre — copiez le code en un clic.</p>
+      <p class="hero-tool-count">26 outils gratuits &mdash; visuels, instantanés, sans connexion requise</p>
+
+      <div class="hero-search-wrap">
+        <div class="hero-search">
+          <span class="hero-search-icon">&#x2315;</span>
+          <input type="text" id="heroSearch" placeholder="Rechercher des outils… gradient, shadow, flexbox" autocomplete="off" aria-label="Rechercher des outils CSS">
+          <span class="hero-search-kbd">/ pour rechercher</span>
+          <div class="search-dropdown" id="searchDropdown" role="listbox"></div>
+        </div>
+      </div>
+
+      <div class="search-chips" id="searchChips">
+        <button class="search-chip" data-q="gradient">dégradé</button>
+        <button class="search-chip" data-q="shadow">ombre</button>
+        <button class="search-chip" data-q="flexbox">flexbox</button>
+        <button class="search-chip" data-q="grid">grille</button>
+        <button class="search-chip" data-q="spinner">spinner</button>
+        <button class="search-chip" data-q="glassmorphism">glassmorphism</button>
+        <button class="search-chip" data-q="convert">convertir</button>
+        <button class="search-chip" data-q="minify">minifier</button>
+        <button class="search-chip" data-q="validate">valider</button>
+      </div>
+
+      <div class="hero-btns">
+        <a href="gradient/gradient.html" class="btn-primary">Essayer le générateur de dégradés</a> <a href="box-shadow/box-shadow.html" class="btn-secondary">Générateur de box-shadow</a>
+      </div>
+    </section>
+
+
+
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Générateurs CSS</h2>
+          <p class="section-sub">Outils visuels : ajustez les contrôles et copiez le CSS instantanément.</p>
+        </div>
+      </div>
+      <div class="tools-grid">
+
+        <!-- Gradient Generator -->
+        <a href="gradient/gradient.html" class="tool-card tc-purple" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner" style="background:linear-gradient(135deg,#7c6fff,#ff6fb0);border:none">
+            <svg width="24" height="24" viewbox="0 0 24 24" fill="none"><defs><lineargradient id="gi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".9"></stop><stop offset="100%" stop-color="#fff" stop-opacity=".4"></stop></lineargradient></defs><rect x="3" y="3" width="18" height="18" rx="3" fill="url(#gi)"></rect></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de dégradé CSS</h3>
+            <p itemprop="description">Dégradés linéaires, radiaux et coniques. Arrêts multiples, angles, aperçu en direct.</p>
+            <div class="tool-snippet">background: linear-gradient(135deg, …)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Box Shadow -->
+        <a href="box-shadow/box-shadow.html" class="tool-card tc-blue" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><rect x="4" y="4" width="14" height="14" rx="3" fill="currentColor" opacity=".9"></rect><rect x="9" y="9" width="14" height="14" rx="3" fill="currentColor" opacity=".25"></rect></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de box-shadow CSS</h3>
+            <p itemprop="description">Ombres multicouches avec décalage X/Y, flou, étendue et opacité. Code prêt à copier.</p>
+            <div class="tool-snippet">box-shadow: 0 8px 32px rgba(…)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Glassmorphism -->
+        <a href="glassmorphism/glassmorphism.html" class="tool-card tc-cyan" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><rect x="3" y="3" width="20" height="20" rx="5" fill="currentColor" opacity=".15" stroke="currentColor" stroke-width="1.5" stroke-opacity=".6"></rect><rect x="7" y="7" width="12" height="12" rx="3" fill="currentColor" opacity=".25"></rect></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Effet</span></div>
+            <h3 itemprop="name">Générateur de glassmorphism CSS</h3>
+            <p itemprop="description">Composants d'interface en verre dépoli. Réglez visuellement le flou, l'opacité, la bordure et le rayon.</p>
+            <div class="tool-snippet">backdrop-filter: blur(12px)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Text Shadow -->
+        <a href="text-shadow/text-shadow.html" class="tool-card tc-violet" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <span style="font-family:var(--font);font-size:1.4rem;font-weight:800;color:currentColor;filter:drop-shadow(0 0 6px currentColor)">T</span>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de text-shadow CSS</h3>
+            <p itemprop="description">Lueurs néon, effet letterpress, effets multicouches. Aperçu en direct sur du vrai texte.</p>
+            <div class="tool-snippet">text-shadow: 0 0 20px #a855f7</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- CSS Filter -->
+        <a href="css-filter/css-filter.html" class="tool-card tc-teal" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><circle cx="9" cy="13" r="6" fill="currentColor" opacity=".7"></circle><circle cx="17" cy="13" r="6" fill="currentColor" opacity=".4"></circle></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de filtres CSS</h3>
+            <p itemprop="description">Blur, brightness, contrast, hue-rotate, saturate, sepia — réglés visuellement.</p>
+            <div class="tool-snippet">filter: saturate(1.4) contrast(1.2)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Clip Path -->
+        <a href="clip-path/clip-path.html" class="tool-card tc-green" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><polygon points="13,3 23,10 19,22 7,22 3,10" fill="currentColor" opacity=".85"></polygon></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de clip-path CSS</h3>
+            <p itemprop="description">Tracés polygone, cercle, ellipse et inset. Faites glisser les points sur le canvas pour façonner les éléments.</p>
+            <div class="tool-snippet">clip-path: polygon(50% 0%, 100% 38%, …)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Gradient Border -->
+        <a href="gradient-border/gradient-border.html" class="tool-card tc-rose" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner" style="background:transparent;border:2.5px solid transparent;background-image:linear-gradient(var(--surface),var(--surface)),linear-gradient(135deg,#7c6fff,#f43f5e);background-origin:border-box;background-clip:padding-box,border-box">
+            <svg width="18" height="18" viewbox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="4" stroke="#f43f5e" stroke-width="2" fill="none" stroke-dasharray="3 2"></rect></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de bordure dégradée CSS</h3>
+            <p itemprop="description">Bordures dégradées avec coins arrondis. Types linéaire et conique, arrêts illimités.</p>
+            <div class="tool-snippet">border: 2px solid transparent; bg-clip…</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Drop Shadow -->
+        <a href="drop-shadow/drop-shadow.html" class="tool-card tc-amber" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><polygon points="13,4 16,10 23,11 18,16 19,23 13,20 7,23 8,16 3,11 10,10" fill="currentColor" opacity=".9" style="filter:drop-shadow(0 4px 6px currentColor)"></polygon></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de drop-shadow CSS</h3>
+            <p itemprop="description">filter: drop-shadow() suit les contours des PNG et des clip-paths. Superposez des couches pour créer de la profondeur.</p>
+            <div class="tool-snippet">filter: drop-shadow(0 8px 16px …)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Animations -->
+        <a href="animations/animations.html" class="tool-card tc-pink" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"></circle><polygon points="11,9 19,13 11,17" fill="currentColor" opacity=".9"></polygon></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur d’animations CSS</h3>
+            <p itemprop="description">16 préréglages — fade, slide, bounce, pulse, spin, zoom. Durée et accélération personnalisées.</p>
+            <div class="tool-snippet">animation: fadeIn 0.4s ease both</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Grid Generator -->
+        <a href="grid-generator/grid-generator.html" class="tool-card tc-indigo" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><rect x="3" y="3" width="9" height="9" rx="2" fill="currentColor" opacity=".9"></rect><rect x="14" y="3" width="9" height="9" rx="2" fill="currentColor" opacity=".5"></rect><rect x="3" y="14" width="9" height="9" rx="2" fill="currentColor" opacity=".5"></rect><rect x="14" y="14" width="9" height="9" rx="2" fill="currentColor" opacity=".3"></rect></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Mise en page</span></div>
+            <h3 itemprop="name">Générateur de grille CSS</h3>
+            <p itemprop="description">Créateur de grilles visuel. 8 préréglages : Holy Grail, Dashboard, Card Grid. Copiez le CSS ou le code Tailwind.</p>
+            <div class="tool-snippet">grid-template-columns: repeat(3, 1fr)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Flexbox Generator -->
+        <a href="flexbox/flexbox.html" class="tool-card tc-cyan" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><rect x="3" y="9" width="6" height="8" rx="2" fill="currentColor" opacity=".9"></rect><rect x="11" y="9" width="4" height="8" rx="2" fill="currentColor" opacity=".6"></rect><rect x="17" y="9" width="6" height="8" rx="2" fill="currentColor" opacity=".4"></rect></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Mise en page</span></div>
+            <h3 itemprop="name">Générateur de Flexbox CSS</h3>
+            <p itemprop="description">Éditeur flexbox visuel. Réglez justify-content, align-items, gap et flex-wrap avec un aperçu en direct.</p>
+            <div class="tool-snippet">display: flex; gap: 16px; …</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Border Radius Generator -->
+        <a href="border-radius/border-radius.html" class="tool-card tc-violet" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><rect x="4" y="4" width="18" height="18" rx="8" fill="currentColor" opacity=".9"></rect></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de border-radius CSS</h3>
+            <p itemprop="description">Créez visuellement des formes arrondies et asymétriques. Des simples coins aux blobs organiques sophistiqués.</p>
+            <div class="tool-snippet">border-radius: 60% 40% 70% 30% / …</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Button Generator -->
+        <a href="button-generator/button-generator.html" class="tool-card tc-sky" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><rect x="3" y="9" width="20" height="8" rx="4" fill="currentColor" opacity=".9"></rect><rect x="7" y="12" width="12" height="2" rx="1" fill="currentColor" opacity=".3"></rect></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de boutons CSS</h3>
+            <p itemprop="description">Concevez des boutons CSS avec dégradés, effets de survol, ombres et bordures. Copiez le CSS et le HTML.</p>
+            <div class="tool-snippet">background: linear-gradient(…); …</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- CSS Loader Generator -->
+        <a href="css-loader/css-loader.html" class="tool-card tc-amber" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9" stroke="currentColor" stroke-width="2.5" opacity=".2"></circle><path d="M13 4a9 9 0 0 1 9 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de loaders CSS</h3>
+            <p itemprop="description">Spinners, barres et points en CSS pur — sans JavaScript. Personnalisez la couleur, la taille et la vitesse.</p>
+            <div class="tool-snippet">animation: spin 0.8s linear infinite</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- CSS Transform Generator -->
+        <a href="css-transform/css-transform.html" class="tool-card tc-teal" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><rect x="8" y="8" width="10" height="10" rx="2" fill="currentColor" opacity=".4" transform="rotate(20 13 13)"></rect><rect x="8" y="8" width="10" height="10" rx="2" fill="currentColor" opacity=".9" transform="rotate(-10 13 13)"></rect></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de transformations CSS</h3>
+            <p itemprop="description">Rotation, mise à l'échelle, inclinaison, translation et perspective 3D avec aperçu en direct.</p>
+            <div class="tool-snippet">transform: rotate(15deg) scale(1.2)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Color Palette Generator -->
+        <a href="color-palette/color-palette.html" class="tool-card tc-rose" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><circle cx="8" cy="13" r="5" fill="currentColor" opacity=".9"></circle><circle cx="13" cy="13" r="5" fill="currentColor" opacity=".6"></circle><circle cx="18" cy="13" r="5" fill="currentColor" opacity=".3"></circle></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de palette de couleurs CSS</h3>
+            <p itemprop="description">Générez des nuances, des teintes et des harmonies à partir de n'importe quelle couleur. Exportez en propriétés personnalisées CSS.</p>
+            <div class="tool-snippet">--color-500: #7c6fff; …</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+      </div><!-- /tools-grid generators -->
+    </div><!-- /section generators -->
+
+    <div class="section" style="padding-top:0">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Convertisseurs, validateurs <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent">et utilitaires</span></h2>
+          <p class="section-sub">Outils de code — collez, traitez et copiez le résultat en quelques secondes.</p>
+        </div>
+      </div>
+      <div class="tools-grid">
+
+        <!-- SCSS Converter -->
+        <a href="scss-converter/scss-converter.html" class="tool-card tc-purple" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><text x="2" y="18" font-family="monospace" font-size="11" fill="currentColor" opacity=".9">↔</text></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Convertisseur</span></div>
+            <h3 itemprop="name">Convertisseur SCSS ↔ CSS</h3>
+            <p itemprop="description">Compilez du SCSS en CSS ou faites la conversion inverse, avec imbrication et variables. Minification et source maps.</p>
+            <div class="tool-snippet">$primary: #7c6fff; .card { &:hover {…} }</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- CSS Validator -->
+        <a href="css-validator/css-validator.html" class="tool-card tc-green" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"></circle><path d="M9 13l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Linter</span></div>
+            <h3 itemprop="name">Validateur et linter CSS</h3>
+            <p itemprop="description">Détectez les erreurs de syntaxe, les propriétés obsolètes et les problèmes de préfixes constructeur. Suggestions de correction incluses.</p>
+            <div class="tool-snippet">✓ Valide ✗ Propriété inconnue : colour</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Fluid Typography -->
+        <a href="fluid-typography/fluid-typography.html" class="tool-card tc-sky" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <span style="font-family:var(--font);font-weight:800;color:currentColor;font-size:1.3rem;line-height:1">Aa</span>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Typographie</span></div>
+            <h3 itemprop="name">Calculateur de typographie fluide et de clamp</h3>
+            <p itemprop="description">Générez des clamp() CSS pour des tailles de police fluides. Aperçu en direct, échelle typographique, calculs affichés.</p>
+            <div class="tool-snippet">clamp(1rem, 0.833vw + 13.33px, 1.5rem)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Tailwind Converter -->
+        <a href="tailwind-converter/tailwind-converter.html" class="tool-card tc-cyan" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><path d="M4 9c2-4 5-5 8-4 3 1 4 4 6 4 2 0 4-1 5-3-2 4-5 5-8 4-3-1-4-4-6-4-2 0-4 1-5 3z" fill="currentColor" opacity=".9"></path><path d="M4 16c2-4 5-5 8-4 3 1 4 4 6 4 2 0 4-1 5-3-2 4-5 5-8 4-3-1-4-4-6-4-2 0-4 1-5 3z" fill="currentColor" opacity=".5"></path></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Convertisseur</span></div>
+            <h3 itemprop="name">Tailwind vers CSS natif</h3>
+            <p itemprop="description">Convertissez des classes Tailwind en CSS pur. Variantes responsives et d'état prises en charge.</p>
+            <div class="tool-snippet">flex items-center p-4 → display: flex…</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- CSS Minifier -->
+        <a href="css-minifier/css-minifier.html" class="tool-card tc-lime" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><path d="M4 7h18M4 11h14M4 15h18M4 19h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".85"></path><path d="M16 17l3 2-3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"></path></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Optimiseur</span></div>
+            <h3 itemprop="name">Minificateur, formateur et séparateur CSS</h3>
+            <p itemprop="description">Compressez pour la production, embellissez pour la lisibilité, divisez en fichiers logiques.</p>
+            <div class="tool-snippet">.a{color:#7c6fff}.b{display:flex}</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- JS Minifier -->
+        <a href="js-minifier/js-minifier.html" class="tool-card tc-amber" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><text x="3" y="18" font-family="monospace" font-size="12" font-weight="bold" fill="currentColor">JS</text></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Minificateur</span></div>
+            <h3 itemprop="name">Minificateur & formateur JavaScript</h3>
+            <p itemprop="description">Compressez le JS pour la production ou embellissez du code minifié. Supprimez les commentaires et les appels à console.log.</p>
+            <div class="tool-snippet">function a(b){return b*2}</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- JSON Minifier -->
+        <a href="json-minifier/json-minifier.html" class="tool-card tc-teal" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><text x="3" y="17" font-family="monospace" font-size="11" font-weight="bold" fill="currentColor">{}</text></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Minificateur</span></div>
+            <h3 itemprop="name">Minificateur & formateur JSON</h3>
+            <p itemprop="description">Minifiez du JSON pour vos API et configurations, ou embellissez du JSON compact pour le rendre lisible. Valide la syntaxe.</p>
+            <div class="tool-snippet">{"name":"app","v":"1.0"}</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- HTML Minifier -->
+        <a href="html-minifier/html-minifier.html" class="tool-card tc-orange" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><path d="M6 8l-4 5 4 5M20 8l4 5-4 5M15 5l-4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></path></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Minificateur</span></div>
+            <h3 itemprop="name">Minificateur et formateur HTML</h3>
+            <p itemprop="description">Supprimez les espaces et les commentaires du HTML, ou embellissez un balisage minifié pour le rendre lisible.</p>
+            <div class="tool-snippet">&lt;div&gt;&lt;p&gt;Hello&lt;/p&gt;&lt;/div&gt;</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- HTML Viewer -->
+        <a href="html-viewer/html-viewer.html" class="tool-card tc-orange" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><rect x="3" y="5" width="20" height="16" rx="2.5" stroke="currentColor" stroke-width="2"></rect><path d="M11 10l5 3-5 3z" fill="currentColor"></path></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Visualiseur</span></div>
+            <h3 itemprop="name">Visionneuse et éditeur HTML</h3>
+            <p itemprop="description">Collez ou ouvrez du HTML et voyez un aperçu en direct sur ordinateur, tablette et mobile.</p>
+            <div class="tool-snippet">&lt;div&gt;&lt;p&gt;Hello&lt;/p&gt;&lt;/div&gt;</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- CSS Reference -->
+        <a href="https://csstools.io/reference" class="tool-card tc-orange" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><path d="M5 4h12a4 4 0 0 1 4 4v14H9a4 4 0 0 1-4-4z" stroke="currentColor" stroke-width="2"></path><path d="M9 10h8M9 14h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Référence</span></div>
+            <h3 itemprop="name">Référence CSS interactive</h3>
+            <p itemprop="description">Testez en direct toutes les valeurs des propriétés CSS populaires : font-weight, gap, aspect-ratio, object-fit et bien d'autres.</p>
+            <div class="tool-snippet">font-weight: 700;</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- HTML Validator -->
+        <a href="html-validator/html-validator.html" class="tool-card tc-rose" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"></circle><path d="M9 13l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Validateur</span></div>
+            <h3 itemprop="name">Validateur HTML</h3>
+            <p itemprop="description">Vérifiez le HTML à la recherche d'attributs manquants, de balises non fermées, d'éléments obsolètes et de problèmes d'accessibilité.</p>
+            <div class="tool-snippet">✗ Attribut alt manquant sur &lt;img&gt; (ligne 12)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- JS Validator -->
+        <a href="js-validator/js-validator.html" class="tool-card tc-amber" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"></circle><path d="M9 13l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Validateur</span></div>
+            <h3 itemprop="name">Validateur JavaScript</h3>
+            <p itemprop="description">Détectez les erreurs de syntaxe JS, l'égalité souple, l'usage d'eval, les instructions debugger et les risques de XSS.</p>
+            <div class="tool-snippet">⚠ Utilisez === au lieu de == (ligne 4)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Neon Text Generator -->
+        <a href="neon-text/neon-text.html" class="tool-card tc-cyan" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner" style="background:#0a0a0f;border:none">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><text x="3" y="20" font-size="18" font-weight="900" fill="#00f5ff" filter="url(#glow)" font-family="sans-serif">N</text><defs><filter id="glow"><fegaussianblur stddeviation="2" result="blur"></fegaussianblur><femerge><femergenode in="blur"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter></defs></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de texte néon CSS</h3>
+            <p itemprop="description">Créez un texte néon lumineux avec des text-shadow en couches. 6 préréglages de couleur, animations de scintillement et de pulsation.</p>
+            <div class="tool-snippet">text-shadow: 0 0 8px #00f5ff, 0 0 24px …</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Gradient Text Generator -->
+        <a href="gradient-text/gradient-text.html" class="tool-card tc-purple" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner" style="background:linear-gradient(135deg,#7c6fff,#ff6fb0);border:none">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><text x="3" y="20" font-size="18" font-weight="900" fill="white" font-family="sans-serif">A</text></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de texte dégradé CSS</h3>
+            <p itemprop="description">Appliquez des dégradés au texte avec background-clip. Jusqu'à 6 arrêts de couleur, modes linéaire et radial.</p>
+            <div class="tool-snippet">-webkit-background-clip: text …</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Neumorphism Generator -->
+        <a href="neumorphism/neumorphism.html" class="tool-card tc-blue" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner" style="background:#e0e5ec;border:none">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><rect x="5" y="5" width="16" height="16" rx="5" fill="#e0e5ec" style="filter:drop-shadow(2px 2px 4px #b8bec7) drop-shadow(-2px -2px 4px #fff)"></rect></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de Neumorphism CSS</h3>
+            <p itemprop="description">Cartes d'interface douce avec double box-shadow. Formes à plat, enfoncées, concaves et convexes avec aperçu en direct.</p>
+            <div class="tool-snippet">box-shadow: 15px 15px 30px #b8bec7 …</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Scrollbar Styler -->
+        <a href="scrollbar/scrollbar.html" class="tool-card tc-violet" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><rect x="11" y="2" width="4" height="22" rx="2" fill="currentColor" opacity=".2"></rect><rect x="11" y="8" width="4" height="8" rx="2" fill="currentColor" opacity=".9"></rect></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Éditeur de barre de défilement CSS</h3>
+            <p itemprop="description">Barres de défilement webkit et Firefox personnalisées. Largeur, couleurs, rayon et survol — avec aperçu défilant en direct.</p>
+            <div class="tool-snippet">::-webkit-scrollbar-thumb { background … }</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- CSS Transition Generator -->
+        <a href="css-transition/css-transition.html" class="tool-card tc-teal" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><circle cx="5" cy="13" r="3" fill="currentColor" opacity=".5"></circle><path d="M8 13h10" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"></path><circle cx="21" cy="13" r="3" fill="currentColor"></circle></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de transitions CSS</h3>
+            <p itemprop="description">Outil visuel de courbes d'accélération et de durée. Choisissez la propriété, la fonction de temporisation et le délai, avec aperçu au survol.</p>
+            <div class="tool-snippet">transition: transform 300ms ease-out …</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- Cubic Bezier -->
+        <a href="cubic-bezier/cubic-bezier.html" class="tool-card tc-indigo" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><path d="M3 22 C8 22 6 4 13 13 S20 4 23 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"></path><circle cx="7" cy="18" r="2.5" fill="currentColor" opacity=".5"></circle><circle cx="19" cy="8" r="2.5" fill="currentColor" opacity=".5"></circle></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de cubic-bezier</h3>
+            <p itemprop="description">Faites glisser les points de contrôle pour créer des courbes d'accélération CSS personnalisées. Aperçu en direct avec une balle et 10 préréglages intégrés.</p>
+            <div class="tool-snippet">cubic-bezier(0.34, 1.56, 0.64, 1)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- CSS Pattern Generator -->
+        <a href="css-pattern/css-pattern.html" class="tool-card tc-pink" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner" style="background:repeating-linear-gradient(45deg,#7c6fff 0,#7c6fff 2px,#1c1c28 2px,#1c1c28 12px);border:none">
+            <svg width="0" height="0"></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de motifs CSS</h3>
+            <p itemprop="description">Rayures, points, damier, grille, zigzag et plus encore — en CSS pur, sans images, prêt à copier.</p>
+            <div class="tool-snippet">repeating-linear-gradient(45deg …)</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- CSS Triangle Generator -->
+        <a href="css-triangle/css-triangle.html" class="tool-card tc-amber" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><path d="M13 4 L23 22 L3 22 Z" fill="currentColor" opacity=".85"></path></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur de triangles CSS</h3>
+            <p itemprop="description">Triangles et flèches en CSS pur à l'aide des bordures. 8 directions, 6 préréglages, aucune image nécessaire.</p>
+            <div class="tool-snippet">border-left: 60px solid #7c6fff …</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+        <!-- CSS Tooltip Generator -->
+        <a href="css-tooltip/css-tooltip.html" class="tool-card tc-green" itemscope="" itemtype="https://schema.org/SoftwareApplication">
+          <meta itemprop="applicationCategory" content="DeveloperApplication"><meta itemprop="operatingSystem" content="Any"><div itemprop="offers" itemscope="" itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></div>
+          <div class="tool-visual"><div class="tool-visual-inner">
+            <svg width="26" height="26" viewbox="0 0 26 26" fill="none"><rect x="2" y="5" width="22" height="13" rx="4" fill="currentColor" opacity=".85"></rect><path d="M10 18 L13 22 L16 18" fill="currentColor" opacity=".85"></path></svg>
+          </div></div>
+          <div class="tool-body">
+            <div class="tool-meta"><span class="tool-tag">Générateur</span></div>
+            <h3 itemprop="name">Générateur d’infobulles CSS</h3>
+            <p itemprop="description">Infobulles en CSS pur avec 4 positions, 6 préréglages de couleur et des animations de fondu, glissement et zoom. Sans JavaScript.</p>
+            <div class="tool-snippet">[data-tooltip]::after { content: attr … }</div>
+            <span class="tool-link">Ouvrir l'outil</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:0">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Pourquoi utiliser CSSTools.io ?</h2>
+          <p class="section-sub">Conçu pour les développeurs qui veulent des résultats rapides.</p>
+        </div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon">⚡</div><h4>Résultats instantanés</h4><p>L'aperçu en direct se met à jour au fil de vos réglages. Aucun rechargement de page, aucune attente.</p></div>
+        <div class="why-card"><div class="why-icon">📋</div><h4>Copie en 1 clic</h4><p>Copiez instantanément votre code CSS. Fonctionne avec du CSS pur, Tailwind et SCSS.</p></div>
+        <div class="why-card"><div class="why-icon">🔒</div><h4>Fonctionne dans votre navigateur</h4><p>Tout se passe côté client. Votre travail ne quitte jamais votre machine.</p></div>
+        <div class="why-card"><div class="why-icon">🎨</div><h4>Plusieurs préréglages</h4><p>Démarrez vite avec des préréglages intégrés. Personnalisez-les ensuite pour les adapter à votre design.</p></div>
+      </div>
+    </div>
+
+    <!-- Blog Preview Section -->
+    <div class="section" style="padding-top:0">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Depuis le blog</h2>
+          <p class="section-sub">Les derniers tutoriels, astuces et guides CSS.</p>
+        </div>
+        <a href="grid-generator/grid-generator.html" class="nav-link">Grille</a>
+      <a href="https://csstools.io/gradient-collection" class="nav-link">Dégradés</a>
+      <a href="https://csstools.io/blog" class="view-all-link">Voir tous les articles</a>
+      </div>
+      <div class="blog-preview-grid">
+        <a href="https://csstools.io/blog/css-gradient-border" class="blog-preview-card">
+          <div class="bp-meta">
+            <span class="bp-cat">Tutoriel</span> <span class="bp-date">2 mai 2025</span>
+          </div>
+          <h3>Comment créer une bordure dégradée en CSS (4 méthodes)</h3>
+          <p>Quatre techniques fiables pour les bordures dégradées — border-image, background-clip, pseudo-éléments et mask-composite.</p>
+          <span class="bp-link">Lire la suite</span>
+        </a>
+        <a href="https://csstools.io/blog/text-shadow-vs-drop-shadow" class="blog-preview-card">
+          <div class="bp-meta">
+            <span class="bp-cat">Comparatif</span> <span class="bp-date">1er mai 2025</span>
+          </div>
+          <h3>CSS text-shadow ou drop-shadow : quand utiliser chacun</h3>
+          <p>Comprenez les principales différences entre text-shadow et filter: drop-shadow() à l'aide d'exemples pratiques.</p>
+          <span class="bp-link">Lire la suite</span>
+        </a>
+        <a href="https://csstools.io/blog/clip-path-animations" class="blog-preview-card">
+          <div class="bp-meta">
+            <span class="bp-cat">Tutoriel</span> <span class="bp-date">28 avril 2025</span>
+          </div>
+          <h3>Animations CSS clip-path : effets de révélation et transitions</h3>
+          <p>Apprenez à animer clip-path pour des révélations en cercle, des morphings de formes et des animations en boucle avec keyframes.</p>
+          <span class="bp-link">Lire la suite</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Color Shades Section -->
+    <div style="padding:64px 32px;max-width:1100px;margin:0 auto;width:100%">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Collections de nuances de couleurs</h2>
+          <p class="section-sub">Des palettes soigneusement choisies avec des dizaines de nuances nommées par couleur — cliquez sur une pastille pour copier instantanément son code hexadécimal</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px">
+        <a href="https://csstools.io/shades-of-blue" style="text-decoration:none;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s;display:block" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="display:flex;height:52px">
+            <div style="flex:1;background:#191970"></div><div style="flex:1;background:#4169E1"></div><div style="flex:1;background:#00BFFF"></div><div style="flex:1;background:#87CEEB"></div><div style="flex:1;background:#B0E0E6"></div><div style="flex:1;background:#E0FFFF"></div>
+          </div>
+          <div style="padding:14px 16px">
+            <div style="font-weight:800;font-size:.95rem;color:var(--text)">Nuances de bleu</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:3px">120+ nuances — marine, royal, ciel, sarcelle et plus</div>
+          </div>
+        </a>
+        <a href="https://csstools.io/shades-of-green" style="text-decoration:none;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s;display:block" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="display:flex;height:52px">
+            <div style="flex:1;background:#006400"></div><div style="flex:1;background:#228B22"></div><div style="flex:1;background:#2E8B57"></div><div style="flex:1;background:#3CB371"></div><div style="flex:1;background:#90EE90"></div><div style="flex:1;background:#D0F0C0"></div>
+          </div>
+          <div style="padding:14px 16px">
+            <div style="font-weight:800;font-size:.95rem;color:var(--text)">Nuances de vert</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:3px">88+ nuances — forêt, citron vert, émeraude, olive et plus</div>
+          </div>
+        </a>
+        <a href="https://csstools.io/shades-of-red" style="text-decoration:none;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s;display:block" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="display:flex;height:52px">
+            <div style="flex:1;background:#8B0000"></div><div style="flex:1;background:#DC143C"></div><div style="flex:1;background:#FF0000"></div><div style="flex:1;background:#FF6347"></div><div style="flex:1;background:#FF7F50"></div><div style="flex:1;background:#FFA07A"></div>
+          </div>
+          <div style="padding:14px 16px">
+            <div style="font-weight:800;font-size:.95rem;color:var(--text)">Nuances de rouge</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:3px">98+ nuances — cramoisi, écarlate, corail, bordeaux et plus</div>
+          </div>
+        </a>
+        <a href="https://csstools.io/shades-of-purple" style="text-decoration:none;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s;display:block" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="display:flex;height:52px">
+            <div style="flex:1;background:#301934"></div><div style="flex:1;background:#4B0082"></div><div style="flex:1;background:#800080"></div><div style="flex:1;background:#9370DB"></div><div style="flex:1;background:#DDA0DD"></div><div style="flex:1;background:#E6E6FA"></div>
+          </div>
+          <div style="padding:14px 16px">
+            <div style="font-weight:800;font-size:.95rem;color:var(--text)">Nuances de violet</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:3px">57+ nuances — violet, lavande, indigo, prune et plus</div>
+          </div>
+        </a>
+        <a href="https://csstools.io/shades-of-yellow" style="text-decoration:none;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s;display:block" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="display:flex;height:52px">
+            <div style="flex:1;background:#B8860B"></div><div style="flex:1;background:#DAA520"></div><div style="flex:1;background:#FFD700"></div><div style="flex:1;background:#FFFF00"></div><div style="flex:1;background:#FFFF99"></div><div style="flex:1;background:#FFFFF0"></div>
+          </div>
+          <div style="padding:14px 16px">
+            <div style="font-weight:800;font-size:.95rem;color:var(--text)">Nuances de jaune</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:3px">106+ nuances — or, ambre, moutarde, citron et plus</div>
+          </div>
+        </a>
+        <a href="https://csstools.io/shades-of-pink" style="text-decoration:none;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s;display:block" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="display:flex;height:52px">
+            <div style="flex:1;background:#C71585"></div><div style="flex:1;background:#FF1493"></div><div style="flex:1;background:#FF69B4"></div><div style="flex:1;background:#FFB6C1"></div><div style="flex:1;background:#FFC0CB"></div><div style="flex:1;background:#FFF0F5"></div>
+          </div>
+          <div style="padding:14px 16px">
+            <div style="font-weight:800;font-size:.95rem;color:var(--text)">Nuances de rose</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:3px">78+ nuances — rose vif, rose poudré, rose, fuchsia et plus</div>
+          </div>
+        </a>
+        <a href="https://csstools.io/shades-of-orange" style="text-decoration:none;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s;display:block" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="display:flex;height:52px">
+            <div style="flex:1;background:#CC5500"></div><div style="flex:1;background:#FF4500"></div><div style="flex:1;background:#FF7F00"></div><div style="flex:1;background:#FFA500"></div><div style="flex:1;background:#FDBA74"></div><div style="flex:1;background:#FFE5B4"></div>
+          </div>
+          <div style="padding:14px 16px">
+            <div style="font-weight:800;font-size:.95rem;color:var(--text)">Nuances d'orange</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:3px">69+ nuances — brûlé, mandarine, corail, pêche et plus</div>
+          </div>
+        </a>
+        <a href="https://csstools.io/shades-of-gray" style="text-decoration:none;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s;display:block" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="display:flex;height:52px">
+            <div style="flex:1;background:#36454F"></div><div style="flex:1;background:#696969"></div><div style="flex:1;background:#808080"></div><div style="flex:1;background:#A9A9A9"></div><div style="flex:1;background:#D3D3D3"></div><div style="flex:1;background:#F5F5F5"></div>
+          </div>
+          <div style="padding:14px 16px">
+            <div style="font-weight:800;font-size:.95rem;color:var(--text)">Nuances de gris</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:3px">59+ nuances — anthracite, ardoise, argent, cendre et plus</div>
+          </div>
+        </a>
+        <a href="https://csstools.io/shades-of-brown" style="text-decoration:none;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s;display:block" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="display:flex;height:52px">
+            <div style="flex:1;background:#3D2B1F"></div><div style="flex:1;background:#654321"></div><div style="flex:1;background:#8B4513"></div><div style="flex:1;background:#D2691E"></div><div style="flex:1;background:#D2B48C"></div><div style="flex:1;background:#F5DEB3"></div>
+          </div>
+          <div style="padding:14px 16px">
+            <div style="font-weight:800;font-size:.95rem;color:var(--text)">Nuances de marron</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:3px">56+ nuances — chocolat, café, tan, beige et plus</div>
+          </div>
+        </a>
+        <a href="https://csstools.io/shades-of-black" style="text-decoration:none;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s;display:block" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+          <div style="display:flex;height:52px">
+            <div style="flex:1;background:#000000"></div><div style="flex:1;background:#0C090A"></div><div style="flex:1;background:#1B1B1B"></div><div style="flex:1;background:#242124"></div><div style="flex:1;background:#343434"></div><div style="flex:1;background:#414A4C"></div>
+          </div>
+          <div style="padding:14px 16px">
+            <div style="font-weight:800;font-size:.95rem;color:var(--text)">Nuances de noir</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:3px">38+ nuances — jais, onyx, eerie black et plus</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- SISTER_SITE_START -->
+    <div style="padding:0 32px 64px;max-width:1100px;margin:0 auto;width:100%">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Plus d'outils gratuits de notre équipe</h2>
+          <p class="section-sub">Un autre outil gratuit, sans inscription, créé par l'équipe derrière CSSTools.io</p>
+        </div>
+      </div>
+      <a href="https://exactonlineruler.com/" target="_blank" rel="noopener" style="display:flex;flex-wrap:wrap;align-items:stretch;text-decoration:none;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .15s,border-color .15s" onmouseover="this.style.transform='translateY(-3px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+        <div aria-hidden="true" style="flex:0 0 220px;min-height:110px;background-color:#f6d860;background-image:repeating-linear-gradient(90deg,#1a1a2e 0 2px,transparent 2px 22px),repeating-linear-gradient(90deg,#1a1a2e 0 1px,transparent 1px 11px);background-size:100% 46px,100% 24px;background-repeat:no-repeat;background-position:11px 0,11px 0"></div>
+        <div style="flex:1 1 260px;padding:18px 20px">
+          <div style="font-weight:800;font-size:1.05rem;color:var(--text)">Règle en ligne exacte</div>
+          <div style="font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.6">Une règle en ligne gratuite à la taille réelle en cm, mm et pouces. Calibrez-la en quelques secondes avec n'importe quelle carte bancaire, puis mesurez sur votre téléphone, votre tablette ou votre ordinateur.</div>
+          <div style="font-size:.78rem;font-weight:700;color:var(--accent);margin-top:10px">Visiter exactonlineruler.com &#8599;</div>
+        </div>
+      </a>
+    </div>
+    <!-- SISTER_SITE_END -->
+
+    <!-- TRANS_INFO_START -->
+  <div class="info-section">
+      <div class="info-inner">
+        <h2>Outils de génération CSS pour les développeurs</h2>
+        <p>CSSTools.io est une collection de générateurs CSS en ligne pour les développeurs web et les designers. Chaque outil offre un aperçu visuel en direct et génère du code CSS propre, prêt à copier. Que vous ayez besoin d'un arrière-plan en dégradé, d'un box-shadow multicouche, d'une carte en verre dépoli ou d'une forme clip-path sur mesure, il existe un outil dédié — couvrant les dégradés, les bordures dégradées, box-shadow, drop-shadow, text-shadow, le glassmorphism, les filtres CSS et clip-path.</p>
+
+        <h3>Générateur de dégradé CSS</h3>
+        <p>Créez visuellement des <a href="gradient/gradient.html">dégradés CSS linéaires, radiaux et coniques</a>. Ajoutez plusieurs arrêts de couleur, réglez l'angle et exportez en CSS, Tailwind ou SCSS. Inclut des motifs de dégradés animés et des effets de texte dégradé. Les dégradés sont rendus par le navigateur — aucun fichier image, mise à l'échelle parfaite, temps de chargement nul.</p>
+
+        <h3>Générateur de box-shadow CSS</h3>
+        <p>Créez des <a href="box-shadow/box-shadow.html">box-shadow CSS simples ou multicouches</a> avec un contrôle précis du décalage, du flou, de l'étalement, de la couleur et de l'opacité. Prend en charge les ombres internes (inset) pour les effets d'enfoncement et de creux. Superposez plusieurs ombres pour une profondeur réaliste — comme le font les designers d'interface professionnels.</p>
+
+        <h3>Générateur de glassmorphism CSS</h3>
+        <p>Générez le <a href="glassmorphism/glassmorphism.html">CSS des effets de verre dépoli</a> (glassmorphism) avec <code>backdrop-filter</code>. Contrôlez l'intensité du flou, l'opacité de l'arrière-plan, la visibilité de la bordure et le rayon des coins. Prévisualisez votre carte de verre sur plusieurs arrière-plans pour voir exactement le rendu.</p>
+
+        <h3>Générateur de text-shadow CSS</h3>
+        <p>Créez des <a href="text-shadow/text-shadow.html">effets CSS text-shadow</a> comme la lueur néon, le relief en creux ou en bosse, l'ombre longue et les contours nets. Empilez plusieurs couches d'ombre pour des effets typographiques complexes. Copiez le CSS pour vos titres, logos et textes d'affichage.</p>
+
+        <h3>Générateur de filtres CSS</h3>
+        <p>Combinez les <a href="css-filter/css-filter.html">fonctions de filtre CSS</a> — blur, brightness, contrast, grayscale, hue-rotate, saturate, sepia et plus — avec un aperçu en direct sur une image. Idéal pour les effets de survol d'images, le ton des images en mode sombre et les ombres portées sur des PNG transparents.</p>
+
+        <h3>Générateur de clip-path CSS</h3>
+        <p>Créez visuellement des <a href="clip-path/clip-path.html">formes CSS clip-path</a> — polygone, cercle, ellipse et inset. Faites glisser les points pour définir n'importe quelle forme personnalisée, importez votre propre image pour prévisualiser le détourage sur du contenu réel, puis copiez le CSS. Inclut 25 formes prédéfinies, dont des étoiles, des flèches, des hexagones et plus encore.</p>
+
+        <h3>Générateur de bordure dégradée CSS</h3>
+        <p>Créez des <a href="gradient-border/gradient-border.html">bordures dégradées CSS</a> avec coins arrondis grâce à la technique moderne <code>background-clip</code>, ainsi qu'à la méthode classique <code>border-image</code>. Choisissez parmi des recettes nommées pour les cartes, les boutons et les états de survol ; arrêts de couleur illimités ; dégradés linéaires ou coniques.</p>
+
+        <h3>Générateur de drop-shadow CSS</h3>
+        <p>Générez du CSS <a href="drop-shadow/drop-shadow.html">filter: drop-shadow()</a> qui épouse la forme réelle d'un élément — PNG transparents, bords clip-path, géométries irrégulières. Empilez plusieurs couches de drop-shadow pour une profondeur réaliste que <code>box-shadow</code> ne peut pas produire.</p>
+
+        <h3>Générateur d’animations CSS</h3>
+        <p>Créez des <a href="animations/animations.html">animations CSS à partir de 16 préréglages keyframes</a> — fade, slide, scale, bounce, shake, pulse, spin, flip, wobble, swing, zoom. Réglez la durée, l'accélération, le délai, le nombre d'itérations et la direction ; obtenez le <code>@keyframes</code> complet et la notation abrégée. Déclenchement au chargement de la page ou au survol.</p>
+
+        <h3>Pourquoi utiliser un générateur CSS ?</h3>
+        <p>Écrire à la main du CSS pour des effets complexes comme les dégradés, les ombres multicouches et les clip-paths est long et source d'erreurs. Un générateur visuel vous permet d'itérer en temps réel, de voir exactement ce que vous construisez et de copier un code prêt pour la production en un clic. C'est plus rapide pour les développeurs expérimentés et bien plus accessible pour ceux qui apprennent encore le CSS.</p>
+      </div>
+    </div>
+  <!-- TRANS_INFO_END -->
+
+    <div class="section" id="faq" style="padding-top:0">
+      <div class="section-header">
+        <h2 class="section-title">Foire aux questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Qu'est-ce qu'un dégradé CSS ?</summary><div class="faq-body"><p>Un dégradé CSS est une transition fluide entre deux couleurs ou plus, rendue directement par le navigateur sans fichier image. CSS définit trois types : les dégradés <strong>linéaires</strong> (le long d'une ligne droite), les dégradés <strong>radiaux</strong> (à partir d'un point central vers l'extérieur) et les dégradés <strong>coniques</strong> (en rotation autour d'un point central). Utilisez notre <a href="gradient/gradient.html">générateur de dégradés</a> pour créer visuellement n'importe lequel d'entre eux.</p></div></details>
+        <details class="faq-item"><summary>Qu'est-ce qu'une box-shadow CSS ?</summary><div class="faq-body"><p>La propriété CSS <code>box-shadow</code> ajoute des effets d'ombre autour du cadre d'un élément. Vous pouvez définir plusieurs couches, chacune avec son propre décalage horizontal, décalage vertical, rayon de flou, rayon d'étendue, couleur et opacité. Les ombres portées sont essentielles pour créer de la profondeur, de l'élévation et des interfaces modernes en cartes.</p></div></details>
+        <details class="faq-item"><summary>Qu'est-ce que le glassmorphism ?</summary><div class="faq-body"><p>Le glassmorphism est une tendance de design d'interface qui utilise un effet de verre dépoli — obtenu en CSS avec <code>backdrop-filter: blur()</code> combiné à un arrière-plan semi-transparent. Le résultat, d'aspect moderne et translucide, a été popularisé par le langage de design macOS d'Apple.</p></div></details>
+        <details class="faq-item"><summary>Les générateurs de CSSTools.io fonctionnent-ils sur mobile ?</summary><div class="faq-body"><p>Oui — tous les générateurs de CSSTools.io sont adaptatifs et fonctionnent dans n'importe quel navigateur moderne, y compris Chrome, Safari et Firefox sur mobile. Les curseurs interactifs et les panneaux d'aperçu sont adaptés au tactile sur téléphones et tablettes.</p></div></details>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">CSSTools.io</div>
+        <p>Outils CSS en ligne pour développeurs et designers. Générez instantanément dans votre navigateur des dégradés, ombres, filtres et effets de verre.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Outils</h4>
+        <ul class="footer-links">
+          <li><a href="gradient/gradient.html"><span class="tool-icon icon-gradient" aria-hidden="true">◈</span><span>Générateur de dégradés</span></a></li>
+          <li><a href="gradient-border/gradient-border.html"><span class="tool-icon icon-gradient" aria-hidden="true">◈</span><span>Bordure dégradée</span></a></li>
+          <li><a href="box-shadow/box-shadow.html"><span class="tool-icon icon-shadow" aria-hidden="true">▣</span><span>Box Shadow</span></a></li>
+          <li><a href="drop-shadow/drop-shadow.html"><span class="tool-icon icon-shadow" aria-hidden="true">◑</span><span>Drop Shadow</span></a></li>
+          <li><a href="glassmorphism/glassmorphism.html"><span class="tool-icon icon-glass" aria-hidden="true">◻</span><span>Glassmorphism</span></a></li>
+          <li><a href="text-shadow/text-shadow.html"><span style="width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:linear-gradient(135deg,#ff6b6b,#ffa500)" aria-hidden="true">T</span><span>Text Shadow</span></a></li>
+          <li><a href="css-filter/css-filter.html"><span style="width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:linear-gradient(135deg,#00d2ff,#7c6fff)" aria-hidden="true">◐</span><span>Filtres CSS</span></a></li>
+          <li><a href="clip-path/clip-path.html"><span style="width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:linear-gradient(135deg,#22c55e,#06b6d4)" aria-hidden="true">⬡</span><span>Clip Path</span></a></li>
+          <li><a href="animations/animations.html"><span style="width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:linear-gradient(135deg,#22c55e,#06b6d4)" aria-hidden="true">▶</span><span>Animations</span></a></li>
+          <li><a href="grid-generator/grid-generator.html"><span class="tool-icon" aria-hidden="true">⊞</span><span>Générateur de grille</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <ul class="footer-links">
+          <li><a href="https://csstools.io/gradient-collection"><span aria-hidden="true">🎨</span> Collection de dégradés</a></li>
+          <li><a href="https://csstools.io/blog"><span aria-hidden="true">📝</span> Blog</a></li>
+          <li><a href="https://csstools.io/contact"><span aria-hidden="true">✉</span> Contact</a></li>
+          <li><a href="https://csstools.io/terms"><span aria-hidden="true">📄</span> Conditions d'utilisation</a></li>
+          <li><a href="https://csstools.io/privacy"><span aria-hidden="true">🔒</span> Politique de confidentialité</a></li>
+          <li><a href="https://csstools.io/sitemap.xml"><span aria-hidden="true">🗺</span> Plan du site</a></li>
+          <li><a href="https://exactonlineruler.com/" target="_blank" rel="noopener"><span aria-hidden="true">📏</span> Exact Online Ruler</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSSTools.io — Outils CSS pour développeurs</span>
+      <div class="footer-legal">
+        <a href="https://csstools.io/contact">Contact</a> <a href="https://csstools.io/terms">Conditions d'utilisation</a> <a href="https://csstools.io/privacy">Politique de confidentialité</a> <a href="https://csstools.io/sitemap.xml">Plan du site</a>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://csstools.io/"
+    }]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a CSS Gradient?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CSS gradient is a smooth transition between two or more colors, rendered directly by the browser without needing an image file. CSS defines three types: linear gradients (along a straight line), radial gradients (from a center point outward), and conic gradients (rotating around a center point). Gradients are widely used for backgrounds, buttons, text effects and UI elements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a CSS Box Shadow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CSS box-shadow property adds shadow effects around an element's frame. You can set multiple layers, each with its own horizontal offset, vertical offset, blur radius, spread radius, color and opacity. Box shadows are essential for creating depth, elevation and modern card-style UI designs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Glassmorphism?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Glassmorphism is a UI design trend that uses a frosted glass effect — achieved in CSS using backdrop-filter: blur() combined with a semi-transparent background. The result is a modern, elegant look that became popular after being used in Apple's macOS Big Sur design language."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do CSSTools.io generators work on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — all CSSTools.io generators are responsive and run in any modern browser, including mobile Chrome, Safari and Firefox. The interactive sliders and preview panels are touch-friendly on phones and tablets."
+      }
+    }
+    ]
+  }
+  </script>
+
+  <script>
+  </script>
+
+  <script>
+  /* Sidebar nav */
+  (function() {
+    var root = document.documentElement;
+    var body = document.body;
+    var sidebar = document.getElementById('navSidebar');
+    var overlay = document.getElementById('sbOverlay');
+
+    /* Theme */
+    var saved = localStorage.getItem('csstools-theme') || localStorage.getItem('theme');
+    if (saved === 'light') root.classList.add('light');
+
+    function toggleTheme() {
+      var light = root.classList.toggle('light');
+      localStorage.setItem('csstools-theme', light ? 'light' : 'dark');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    var btn1 = document.getElementById('sbThemeBtn');
+    var btn2 = document.getElementById('sbThemeBtnMobile');
+    if (btn1) btn1.addEventListener('click', toggleTheme);
+    if (btn2) btn2.addEventListener('click', toggleTheme);
+
+    /* Sidebar open/close — inline styles to bypass all CSS specificity */
+    var isOpen = false;
+    function set(open) {
+      isOpen = open;
+      if (sidebar) { sidebar.style.setProperty('transform', open ? 'translateX(0)' : 'translateX(calc(-1 * var(--sb-w)))', 'important'); }
+      if (overlay) overlay.style.display = open ? 'block' : 'none';
+      body.classList.toggle('sb-open', open);
+    }
+    window.sbToggle = function() { set(!isOpen); };
+    window.sbOpen   = function() { set(true); };
+    window.sbClose  = function() { set(false); };
+
+    /* Active link */
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.sb-link[data-path]').forEach(function(a) {
+      var dp = a.getAttribute('data-path').replace(/\/+$/, '');
+      if (path === dp || (dp !== '/' && path.startsWith(dp))) {
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    /* Close on overlay click or Escape */
+    if (overlay) overlay.addEventListener('click', function() { set(false); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && isOpen) set(false); });
+  })();
+  </script>
+
+<!-- ── Language & Feedback Popup ──────────────────────────── -->
+<style>
+  #ctPopupOverlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
+    z-index: 9999; align-items: center; justify-content: center;
+    padding: 16px; animation: ctFadeIn 0.25s ease;
+  }
+  #ctPopupOverlay.ct-visible { display: flex; }
+  @keyframes ctFadeIn { from { opacity:0 } to { opacity:1 } }
+
+  #ctPopup {
+    background: var(--surface, #13131a);
+    border: 1px solid var(--border, #2a2a3d);
+    border-radius: 20px;
+    padding: 32px 28px 24px;
+    max-width: 480px; width: 100%;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(124,111,255,0.15);
+    position: relative;
+    animation: ctSlideUp 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes ctSlideUp {
+    from { opacity:0; transform: translateY(24px) scale(0.97) }
+    to   { opacity:1; transform: translateY(0)    scale(1)    }
+  }
+
+  #ctClose {
+    position: absolute; top: 14px; right: 14px;
+    background: var(--surface2, #1c1c28); border: 1px solid var(--border, #2a2a3d);
+    color: var(--muted, #7070a0); border-radius: 8px;
+    width: 30px; height: 30px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; line-height: 1; transition: all 0.15s;
+  }
+  #ctClose:hover { color: var(--text,#f0f0ff); border-color: var(--accent,#7c6fff); }
+
+  .ct-headline {
+    font-size: 1.15rem; font-weight: 800;
+    color: var(--text, #f0f0ff);
+    margin-bottom: 6px; letter-spacing: -0.02em;
+  }
+  .ct-sub {
+    font-size: 0.82rem; color: var(--muted, #7070a0);
+    line-height: 1.55; margin-bottom: 20px;
+  }
+
+  /* Language grid */
+  .ct-lang-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-bottom: 20px;
+  }
+  .ct-lang-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 12px;
+    border: 1px solid var(--border, #2a2a3d);
+    background: var(--surface2, #1c1c28);
+    color: var(--text, #f0f0ff);
+    text-decoration: none; font-size: 0.82rem; font-weight: 600;
+    font-family: var(--font, 'Syne', sans-serif);
+    transition: all 0.18s; cursor: pointer;
+  }
+  .ct-lang-btn:hover {
+    border-color: var(--accent, #7c6fff);
+    background: rgba(124,111,255,0.08);
+    transform: translateY(-1px);
+  }
+  .ct-lang-btn.ct-active {
+    border-color: var(--accent, #7c6fff);
+    background: linear-gradient(135deg, rgba(124,111,255,0.15), rgba(255,111,176,0.08));
+    box-shadow: 0 0 0 1px rgba(124,111,255,0.25);
+  }
+  .ct-lang-flag { font-size: 1.25rem; line-height: 1; flex-shrink: 0; }
+  .ct-lang-name { font-size: 0.8rem; font-weight: 700; }
+
+  /* Continue button */
+  .ct-continue {
+    display: block; width: 100%; text-align: center;
+    padding: 11px 20px; border-radius: 12px; margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--accent,#7c6fff), var(--accent2,#ff6fb0));
+    color: #fff; font-weight: 700; font-size: 0.84rem;
+    text-decoration: none; font-family: var(--font,'Syne',sans-serif);
+    border: none; cursor: pointer;
+    transition: opacity 0.18s, transform 0.18s;
+    box-shadow: 0 4px 16px rgba(124,111,255,0.3);
+  }
+  .ct-continue:hover { opacity:0.9; transform: translateY(-1px); }
+
+  /* Divider */
+  .ct-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .ct-divider::before, .ct-divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--border, #2a2a3d);
+  }
+  .ct-divider span {
+    font-size: 0.68rem; color: var(--muted,#7070a0);
+    font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Feedback section */
+  .ct-feedback {
+    background: var(--surface2, #1c1c28);
+    border: 1px solid var(--border, #2a2a3d);
+    border-radius: 14px; padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .ct-feedback-title {
+    font-size: 0.88rem; font-weight: 700;
+    color: var(--text,#f0f0ff); margin-bottom: 5px;
+  }
+  .ct-feedback-sub {
+    font-size: 0.76rem; color: var(--muted,#7070a0);
+    line-height: 1.55; margin-bottom: 13px;
+  }
+  .ct-email-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 10px;
+    background: var(--surface,#13131a);
+    border: 1px solid var(--border,#2a2a3d);
+    color: var(--accent,#7c6fff);
+    font-size: 0.78rem; font-weight: 700;
+    font-family: var(--font,'Syne',sans-serif);
+    text-decoration: none; transition: all 0.18s; cursor: pointer;
+  }
+  .ct-email-btn:hover {
+    border-color: var(--accent,#7c6fff);
+    background: rgba(124,111,255,0.08);
+  }
+  .ct-email-btn span { font-size: 0.72rem; color: var(--muted,#7070a0); font-weight: 400; }
+
+  .ct-dismiss {
+    display: block; text-align: center;
+    font-size: 0.72rem; color: var(--muted,#7070a0);
+    cursor: pointer; background: none; border: none;
+    font-family: var(--font,'Syne',sans-serif);
+    text-decoration: underline; text-underline-offset: 3px;
+    transition: color 0.15s;
+  }
+  .ct-dismiss:hover { color: var(--text,#f0f0ff); }
+
+  @media (max-width: 480px) {
+    #ctPopup { padding: 24px 18px 18px; }
+    .ct-lang-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  }
+</style>
+
+<div id="ctPopupOverlay" role="dialog" aria-modal="true" aria-label="Sélection de la langue">
+  <div id="ctPopup">
+    <button id="ctClose" aria-label="Fermer">✕</button>
+
+    <div class="ct-headline">🌍 Disponible en 4 langues</div>
+    <p class="ct-sub">CSSTools.io est désormais disponible dans votre langue. Choisissez-en une pour continuer.</p>
+
+    <div class="ct-lang-grid">
+      <a href="index.html" class="ct-lang-btn ct-active">
+        <span class="ct-lang-flag">🇬🇧</span>
+        <span class="ct-lang-name">English</span>
+      </a>
+      <a href="https://csstools.io/es" class="ct-lang-btn">
+        <span class="ct-lang-flag">🇪🇸</span>
+        <span class="ct-lang-name">Español</span>
+      </a>
+      <a href="https://csstools.io/pt-br" class="ct-lang-btn">
+        <span class="ct-lang-flag">🇧🇷</span>
+        <span class="ct-lang-name">Português</span>
+      </a>
+      <a href="https://csstools.io/zh" class="ct-lang-btn">
+        <span class="ct-lang-flag">🇨🇳</span>
+        <span class="ct-lang-name">中文</span>
+      </a>
+    </div>
+
+    <a href="index.html" class="ct-continue" id="ctContinue">Continuer en français →</a>
+
+    <div class="ct-divider"><span>ou</span></div>
+
+    <div class="ct-feedback">
+      <div class="ct-feedback-title">💡 Demander un outil ou un article de blog</div>
+      <p class="ct-feedback-sub">Il manque un outil CSS ? Vous souhaitez que nous écrivions sur un sujet précis ?<br>Envoyez-nous votre demande et nous l'étudierons pour notre prochaine mise à jour.</p>
+      <a href="/cdn-cgi/l/email-protection#d4a7a1a4a4bba6a094b7a7a7a0bbbbb8a7fabdbbeba7a1b6beb1b7a0e980bbbbb8f1e6e486b1a5a1b1a7a0f1e6e4fbf1e6e496b8bbb3f1e6e49db0b1b5" class="ct-email-btn">
+        ✉ <span>Écrivez-nous à</span>&nbsp;<span class="__cf_email__" data-cfemail="81f2f4f1f1eef3f5c1e2f2f2f5eeeeedf2afe8ee">[email&#160;protected]</span>
+      </a>
+    </div>
+
+    <button class="ct-dismiss" id="ctDismiss">Plus tard</button>
+  </div>
+</div>
+
+<script data-cfasync="false" src="email-decode.min.js"></script><script>
+(function() {
+  var STORAGE_KEY = 'csstools_popup_seen';
+
+  function hasSeenPopup() {
+    try { return localStorage.getItem(STORAGE_KEY) === '1'; } catch(e) { return false; }
+  }
+
+  function markPopupSeen() {
+    try { localStorage.setItem(STORAGE_KEY, '1'); } catch(e) {}
+  }
+
+  function closePopup() {
+    var el = document.getElementById('ctPopupOverlay');
+    if (el) {
+      el.style.animation = 'ctFadeIn 0.2s ease reverse';
+      setTimeout(function() { el.classList.remove('ct-visible'); }, 180);
+    }
+    markPopupSeen();
+  }
+
+  // Highlight the correct language button based on current URL path
+  function setActiveLangBtn() {
+    var path = window.location.pathname;
+    document.querySelectorAll('.ct-lang-btn').forEach(function(btn) {
+      btn.classList.remove('ct-active');
+      var href = btn.getAttribute('href') || '';
+      if (
+        (href === '/'       && (path === '/' || path === ''))           ||
+        (href === 'https://csstools.io/es'    && path.indexOf('https://csstools.io/es') === 0)              ||
+        (href === 'https://csstools.io/pt-br' && path.indexOf('https://csstools.io/pt-br') === 0)           ||
+        (href === 'https://csstools.io/zh'    && path.indexOf('https://csstools.io/zh') === 0)
+      ) {
+        btn.classList.add('ct-active');
+      }
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    setActiveLangBtn();
+
+    // Already seen — never show again
+    if (hasSeenPopup()) return;
+
+    var overlay  = document.getElementById('ctPopupOverlay');
+    var closeBtn = document.getElementById('ctClose');
+    var dismiss  = document.getElementById('ctDismiss');
+    var cont     = document.getElementById('ctContinue');
+
+    if (!overlay) return;
+    overlay.classList.add('ct-visible');
+
+    closeBtn && closeBtn.addEventListener('click', closePopup);
+    dismiss  && dismiss.addEventListener('click',  closePopup);
+    cont     && cont.addEventListener('click',     closePopup);
+
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closePopup();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePopup();
+    });
+
+    // Language button: mark seen THEN navigate — popup won't show on destination
+    document.querySelectorAll('.ct-lang-btn').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        markPopupSeen();                       // localStorage is instant & path-independent
+        window.location.href = btn.getAttribute('href');
+      });
+    });
+
+    // Auto-dismiss after 10s if user ignores the popup
+    setTimeout(function() {
+      if (!hasSeenPopup()) markPopupSeen();
+    }, 10000);
+  });
+})();
+</script>
+<!-- ── End Popup ─────────────────────────────────────────── -->
+
+<script>
+(function() {
+  var tools = [
+    { name: 'CSS Gradient Generator',            url: 'gradient/gradient.html',          desc: 'Dégradés linéaires, radiaux et coniques',          keys: 'gradient background color linear radial conic' },
+    { name: 'Générateur de box-shadow CSS',          url: 'box-shadow/box-shadow.html',        desc: 'Ombres internes, lumineuses et en couches',              keys: 'box shadow inset glow layer depth' },
+    { name: 'Glassmorphism Generator',           url: 'glassmorphism/glassmorphism.html',     desc: 'Effets d’interface en verre dépoli',                     keys: 'glassmorphism frosted glass blur backdrop' },
+    { name: 'Générateur de text-shadow CSS',         url: 'text-shadow/text-shadow.html',       desc: 'Effets de texte lumineux, néon et en couches',          keys: 'text shadow glow neon font typography' },
+    { name: 'Générateur de filtres CSS',              url: 'css-filter/css-filter.html',        desc: 'Flou, luminosité, contraste et plus encore',          keys: 'filter blur brightness contrast grayscale sepia hue' },
+    { name: 'Générateur de clip-path CSS',           url: 'clip-path/clip-path.html',         desc: 'Formes polygon, circle et inset',             keys: 'clip path polygon circle ellipse inset shape mask' },
+    { name: 'Générateur de bordure dégradée CSS',     url: 'gradient-border/gradient-border.html',   desc: 'Bordures dégradées animées et statiques',        keys: 'gradient border animated glow outline' },
+    { name: 'Générateur de drop-shadow CSS',         url: 'drop-shadow/drop-shadow.html',       desc: 'Ombre portée filter() pour les éléments',           keys: 'drop shadow filter element image' },
+    { name: 'Générateur d’animations CSS',           url: 'animations/animations.html',        desc: 'Keyframes, préréglages et transitions',           keys: 'animation keyframe transition bounce fade slide spin' },
+    { name: 'Générateur de grille CSS',                url: 'grid-generator/grid-generator.html',    desc: 'Éditeur visuel de grille',                  keys: 'grid layout columns rows template areas' },
+    { name: 'Générateur de Flexbox CSS',             url: 'flexbox/flexbox.html',           desc: 'Justifiez, alignez et gérez flex-wrap visuellement',        keys: 'flexbox flex justify align wrap direction' },
+    { name: 'Générateur de border-radius CSS',       url: 'border-radius/border-radius.html',     desc: 'Coins originaux et asymétriques',                keys: 'border radius round corner fancy asymmetric pill' },
+    { name: 'CSS Button Generator',              url: 'button-generator/button-generator.html',  desc: 'Styles, effets au survol et dégradés',         keys: 'button hover style gradient rounded' },
+    { name: 'CSS Loader Generator',              url: 'css-loader/css-loader.html',        desc: 'Indicateurs de chargement, barres et points, sans JavaScript',     keys: 'loader spinner loading animation dots bars css' },
+    { name: 'Générateur de transformations CSS',           url: 'css-transform/css-transform.html',     desc: 'Rotation, échelle, inclinaison et 3D',                  keys: 'transform rotate scale skew translate 3d perspective' },
+    { name: 'Générateur de palette de couleurs CSS',       url: 'color-palette/color-palette.html',     desc: 'Nuances, teintes et variables CSS',             keys: 'color palette shades tints variables hex rgb hsl' },
+    { name: 'Convertisseur SCSS vers CSS',             url: 'scss-converter/scss-converter.html',    desc: 'Convertissez SCSS ↔ CSS dans les deux sens',                keys: 'scss css convert sass variables nesting mixin' },
+    { name: 'Convertisseur Tailwind vers CSS',         url: 'tailwind-converter/tailwind-converter.html',desc: 'Supprimez Tailwind, obtenez du CSS natif',               keys: 'tailwind convert vanilla css utility classes' },
+    { name: 'Validateur CSS & Linter',            url: 'css-validator/css-validator.html',     desc: 'Vérifiez, analysez et corrigez les erreurs CSS',              keys: 'css validator validate lint check error' },
+    { name: 'Validateur HTML',                    url: 'html-validator/html-validator.html',    desc: 'Vérifiez les erreurs HTML et l’accessibilité',         keys: 'html validator validate check error accessibility' },
+    { name: 'Validateur JavaScript',              url: 'js-validator/js-validator.html',      desc: 'Analysez et vérifiez les erreurs de syntaxe JS',             keys: 'javascript js validator lint check error syntax' },
+    { name: 'Minificateur & formateur CSS',          url: 'css-minifier/css-minifier.html',      desc: 'Compressez ou embellissez du CSS',                    keys: 'css minify minifier compress beautify format' },
+    { name: 'Minificateur & formateur JavaScript',   url: 'js-minifier/js-minifier.html',       desc: 'Minifiez ou embellissez du JavaScript',               keys: 'javascript js minify minifier compress beautify' },
+    { name: 'Minificateur & formateur HTML',         url: 'html-minifier/html-minifier.html',     desc: 'Compressez ou formatez du HTML',                     keys: 'html minify minifier compress beautify format' },
+    { name: 'Visualiseur & éditeur HTML',              url: 'html-viewer/html-viewer.html',       desc: 'Prévisualisez du HTML en direct dans votre navigateur',           keys: 'html viewer editor preview view open file live' },
+    { name: 'Référence CSS',                     url: 'https://csstools.io/reference',         desc: 'Guide interactif des propriétés CSS',         keys: 'css reference properties property list guide' },
+    { name: 'CSS font-family', url: 'https://csstools.io/reference/font-family', desc: 'Référence CSS avec exemples interactifs', keys: 'font family font-family property reference' },
+    { name: 'CSS font-weight', url: 'https://csstools.io/reference/font-weight', desc: 'Référence CSS avec exemples interactifs', keys: 'font weight font-weight property reference' },
+    { name: 'CSS background-size', url: 'https://csstools.io/reference/background-size', desc: 'Référence CSS avec exemples interactifs', keys: 'background size background-size property reference' },
+    { name: 'CSS align-items', url: 'https://csstools.io/reference/align-items', desc: 'Référence CSS avec exemples interactifs', keys: 'align items align-items property reference' },
+    { name: 'CSS gap', url: 'https://csstools.io/reference/gap', desc: 'Référence CSS avec exemples interactifs', keys: 'gap gap property reference' },
+    { name: 'CSS aspect-ratio', url: 'https://csstools.io/reference/aspect-ratio', desc: 'Référence CSS avec exemples interactifs', keys: 'aspect ratio aspect-ratio property reference' },
+    { name: 'CSS object-fit', url: 'https://csstools.io/reference/object-fit', desc: 'Référence CSS avec exemples interactifs', keys: 'object fit object-fit property reference' },
+    { name: 'CSS backdrop-filter', url: 'https://csstools.io/reference/backdrop-filter', desc: 'Référence CSS avec exemples interactifs', keys: 'backdrop filter backdrop-filter property reference' },
+    { name: 'CSS clip-path', url: 'https://csstools.io/reference/clip-path', desc: 'Référence CSS avec exemples interactifs', keys: 'clip path clip-path property reference' },
+    { name: 'CSS place-items', url: 'https://csstools.io/reference/place-items', desc: 'Référence CSS avec exemples interactifs', keys: 'place items place-items property reference' },
+    { name: 'CSS color-scheme', url: 'https://csstools.io/reference/color-scheme', desc: 'Référence CSS avec exemples interactifs', keys: 'color scheme color-scheme dark mode light dark property reference' },
+    { name: 'Nuances de bleu', url: 'https://csstools.io/shades-of-blue', desc: 'Codes hex du bleu avec noms et RGB', keys: 'blue hex code color codes shades navy royal sky' },
+    { name: 'Nuances de vert', url: 'https://csstools.io/shades-of-green', desc: 'Codes hex du vert avec noms et RGB', keys: 'green hex code color codes shades forest lime mint green screen' },
+    { name: 'Nuances de rouge', url: 'https://csstools.io/shades-of-red', desc: 'Codes hex du rouge avec noms et RGB', keys: 'red hex code color codes shades crimson maroon scarlet' },
+    { name: 'Nuances de violet', url: 'https://csstools.io/shades-of-purple', desc: 'Codes hex du violet avec noms et RGB', keys: 'purple hex code color codes shades violet lavender indigo' },
+    { name: 'Nuances de jaune', url: 'https://csstools.io/shades-of-yellow', desc: 'Codes hex du jaune avec noms et RGB', keys: 'yellow hex code color codes shades gold mustard lemon' },
+    { name: 'Nuances de rose', url: 'https://csstools.io/shades-of-pink', desc: 'Codes hex du rose avec noms et RGB', keys: 'pink hex code color codes shades hot pink blush rose' },
+    { name: 'Nuances d’orange', url: 'https://csstools.io/shades-of-orange', desc: 'Codes hex de l’orange avec noms et RGB', keys: 'orange hex code color codes shades burnt orange peach coral' },
+    { name: 'Nuances de gris', url: 'https://csstools.io/shades-of-gray', desc: 'Codes hex du gris avec noms et RGB', keys: 'gray hex code color codes shades grey charcoal silver slate' },
+    { name: 'Nuances de marron', url: 'https://csstools.io/shades-of-brown', desc: 'Codes hex du marron avec noms et RGB', keys: 'brown hex code color codes shades tan beige chocolate coffee' },
+    { name: 'Nuances de noir', url: 'https://csstools.io/shades-of-black', desc: 'Codes hex du noir avec noms et RGB', keys: 'black hex code color codes shades jet onyx dark mode near black' },
+    { name: 'Minificateur & formateur JSON',         url: 'json-minifier/json-minifier.html',     desc: 'Compressez ou embellissez du JSON',                   keys: 'json minify minifier compress prettify format' },
+    { name: 'Typographie fluide & Clamp',          url: 'fluid-typography/fluid-typography.html',  desc: 'CSS clamp() pour des tailles de police adaptatives',       keys: 'fluid typography clamp font size responsive viewport' },
+    { name: 'Générateur de texte néon CSS',           url: 'neon-text/neon-text.html',         desc: 'Texte néon lumineux avec des couches de text-shadow',    keys: 'neon text glow neon sign light effect neon css' },
+    { name: 'Générateur de texte dégradé CSS',       url: 'gradient-text/gradient-text.html',     desc: 'Remplissages dégradés découpés à la forme du texte',         keys: 'gradient text background clip webkit fill color' },
+    { name: 'Générateur de Neumorphism CSS',         url: 'neumorphism/neumorphism.html',       desc: 'Cartes Soft UI avec double box-shadow',           keys: 'neumorphism soft ui neumorphic shadow emboss card' },
+    { name: 'Éditeur de barre de défilement CSS',              url: 'scrollbar/scrollbar.html',         desc: 'Barres de défilement webkit et Firefox personnalisées',         keys: 'scrollbar custom style webkit scroll thumb track' },
+    { name: 'Générateur de transitions CSS',          url: 'css-transition/css-transition.html',    desc: 'Outil visuel pour l’accélération, la durée et le délai',       keys: 'transition animation easing duration delay hover effect' },
+    { name: 'Générateur de cubic-bezier CSS',        url: 'cubic-bezier/cubic-bezier.html',      desc: 'Déplacez les points de contrôle pour créer vos courbes d’accélération', keys: 'cubic bezier easing curve animation timing function custom' },
+    { name: 'Générateur de motifs CSS',             url: 'css-pattern/css-pattern.html',       desc: 'Rayures, points, damier et plus encore',         keys: 'pattern background stripe dot checker grid diagonal repeat' },
+    { name: 'Générateur de triangles CSS',            url: 'css-triangle/css-triangle.html',      desc: 'Triangles et flèches en CSS pur avec des bordures',   keys: 'triangle arrow shape border css pure direction' },
+    { name: 'Générateur d’infobulles CSS',             url: 'css-tooltip/css-tooltip.html',       desc: 'Infobulles en CSS pur, sans JavaScript',    keys: 'tooltip hover popup css pure no js data-tooltip' }
+  ];
+
+  var icons = {
+    'gradient/gradient.html': 'background:linear-gradient(135deg,#7c6fff,#ff6fb0)',
+    'box-shadow/box-shadow.html': 'background:linear-gradient(135deg,#378add,#7c6fff)',
+    'glassmorphism/glassmorphism.html': 'background:linear-gradient(135deg,#06b6d4,#7c6fff)',
+    'text-shadow/text-shadow.html': 'background:linear-gradient(135deg,#ff6fb0,#ff6b6b)',
+    'css-filter/css-filter.html': 'background:linear-gradient(135deg,#06b6d4,#22c55e)',
+    'clip-path/clip-path.html': 'background:linear-gradient(135deg,#22c55e,#06b6d4)',
+    'gradient-border/gradient-border.html': 'background:linear-gradient(135deg,#f43f5e,#ff6fb0)',
+    'drop-shadow/drop-shadow.html': 'background:linear-gradient(135deg,#f59e0b,#ef4444)',
+    'animations/animations.html': 'background:linear-gradient(135deg,#ec4899,#7c6fff)',
+    'grid-generator/grid-generator.html': 'background:linear-gradient(135deg,#6366f1,#7c6fff)',
+    'flexbox/flexbox.html': 'background:linear-gradient(135deg,#7c6fff,#06b6d4)',
+    'border-radius/border-radius.html': 'background:linear-gradient(135deg,#8b5cf6,#ec4899)',
+    'button-generator/button-generator.html': 'background:linear-gradient(135deg,#06b6d4,#6366f1)',
+    'css-loader/css-loader.html': 'background:linear-gradient(135deg,#f59e0b,#7c6fff)',
+    'css-transform/css-transform.html': 'background:linear-gradient(135deg,#10b981,#06b6d4)',
+    'color-palette/color-palette.html': 'background:linear-gradient(135deg,#f43f5e,#f59e0b)',
+    'scss-converter/scss-converter.html': 'background:linear-gradient(135deg,#7c6fff,#ec4899)',
+    'tailwind-converter/tailwind-converter.html': 'background:linear-gradient(135deg,#06b6d4,#22c55e)',
+    'css-validator/css-validator.html': 'background:linear-gradient(135deg,#22c55e,#10b981)',
+    'html-validator/html-validator.html': 'background:linear-gradient(135deg,#f43f5e,#f59e0b)',
+    'js-validator/js-validator.html': 'background:linear-gradient(135deg,#f59e0b,#ef4444)',
+    'css-minifier/css-minifier.html': 'background:linear-gradient(135deg,#84cc16,#22c55e)',
+    'js-minifier/js-minifier.html': 'background:linear-gradient(135deg,#f59e0b,#84cc16)',
+    'html-minifier/html-minifier.html': 'background:linear-gradient(135deg,#f97316,#f59e0b)',
+    'html-viewer/html-viewer.html': 'background:linear-gradient(135deg,#f97316,#f59e0b)',
+    'https://csstools.io/reference': 'background:linear-gradient(135deg,#7c6fff,#4fd1c5)',
+    'json-minifier/json-minifier.html': 'background:linear-gradient(135deg,#14b8a6,#06b6d4)',
+    'fluid-typography/fluid-typography.html': 'background:linear-gradient(135deg,#0ea5e9,#6366f1)',
+    'neon-text/neon-text.html':        'background:#0a0a0f;box-shadow:0 0 12px #00f5ff inset',
+    'gradient-text/gradient-text.html':    'background:linear-gradient(135deg,#7c6fff,#ff6fb0)',
+    'neumorphism/neumorphism.html':      'background:#e0e5ec',
+    'scrollbar/scrollbar.html':        'background:linear-gradient(135deg,#7c6fff,#a855f7)',
+    'css-transition/css-transition.html':   'background:linear-gradient(135deg,#14b8a6,#06b6d4)',
+    'cubic-bezier/cubic-bezier.html':     'background:linear-gradient(135deg,#6366f1,#7c6fff)',
+    'css-pattern/css-pattern.html':      'background:repeating-linear-gradient(45deg,#7c6fff 0,#7c6fff 2px,#1c1c28 2px,#1c1c28 10px)',
+    'css-triangle/css-triangle.html':     'background:linear-gradient(135deg,#f59e0b,#f97316)',
+    'css-tooltip/css-tooltip.html':      'background:linear-gradient(135deg,#22c55e,#10b981)'
+  };
+
+  var input = document.getElementById('heroSearch');
+  var dropdown = document.getElementById('searchDropdown');
+  if (!input || !dropdown) return;
+
+  var focusedIndex = -1;
+
+  function highlight(text, query) {
+    if (!query) return text;
+    var re = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    return text.replace(re, '<mark>$1</mark>');
+  }
+
+  function search(q) {
+    q = q.trim().toLowerCase();
+    if (!q) return [];
+    return tools.filter(function(t) {
+      return (t.name + ' ' + t.keys).toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 6);
+  }
+
+  function render(results, q) {
+    focusedIndex = -1;
+    if (!results.length && q) {
+      dropdown.innerHTML = '<div class="sd-empty">Aucun outil trouvé pour "' + q + '"</div>';
+      dropdown.classList.add('visible');
+      return;
+    }
+    if (!results.length) { dropdown.classList.remove('visible'); return; }
+    dropdown.innerHTML = results.map(function(t, i) {
+      var iconStyle = icons[t.url] || 'background:#7c6fff';
+      return '<a href="' + t.url + '" class="sd-item" role="option" data-idx="' + i + '">' +
+        '<div class="sd-icon" style="' + iconStyle + '"></div>' +
+        '<div><div class="sd-name">' + highlight(t.name, q) + '</div>' +
+        '<div class="sd-desc">' + t.desc + '</div></div></a>';
+    }).join('');
+    dropdown.classList.add('visible');
+  }
+
+  input.addEventListener('input', function() { render(search(this.value), this.value.trim()); });
+
+  input.addEventListener('keydown', function(e) {
+    var items = dropdown.querySelectorAll('.sd-item');
+    if (e.key === 'ArrowDown') { e.preventDefault(); focusedIndex = Math.min(focusedIndex + 1, items.length - 1); items.forEach(function(el, i) { el.classList.toggle('focused', i === focusedIndex); }); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); focusedIndex = Math.max(focusedIndex - 1, 0); items.forEach(function(el, i) { el.classList.toggle('focused', i === focusedIndex); }); }
+    else if (e.key === 'Enter' && focusedIndex >= 0 && items[focusedIndex]) { window.location.href = items[focusedIndex].getAttribute('href'); }
+    else if (e.key === 'Escape') { dropdown.classList.remove('visible'); input.blur(); }
+  });
+
+  document.addEventListener('click', function(e) { if (!e.target.closest('.hero-search-wrap')) dropdown.classList.remove('visible'); });
+
+  document.addEventListener('keydown', function(e) { if (e.key === '/' && document.activeElement !== input && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); input.focus(); } });
+
+  document.getElementById('searchChips').addEventListener('click', function(e) {
+    var chip = e.target.closest('.search-chip');
+    if (!chip) return;
+    var q = chip.dataset.q;
+    input.value = q;
+    input.focus();
+    render(search(q), q);
+  });
+})();
+</script>
+
+<script src="notifications.js" defer=""></script>
+</body>
+</html>

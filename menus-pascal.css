@@ -1,0 +1,54 @@
+/* Menus de Pascal (menu principal, réseaux sociaux, barre d'outils), repris de 2_Giga_Bruitages_gratuits.
+   Sombre par défaut, clair avec :root.light (même convention que csstools).
+   Couleurs de texte ET de fond verrouillées ensemble (!important) : aucune feuille du site ne peut les rendre illisibles.
+   Contrastes : #ffe08a/#23232e 12:1, #7a2e00/#fffaf0 9.4:1, #14141a sur dégradé ≥ 5.1:1. */
+#pascal-menus {
+  display: contents;
+  --pm-bar1: #1c1c26; --pm-bar2: #23232e; --pm-bar0: #16161d;
+  --pm-text: #f5ecd6; --pm-link: #ffe08a; --pm-linkbg: #23232e;
+  --pm-border: #3a3a48; --pm-shadow: rgba(0, 0, 0, .55);
+}
+:root.light #pascal-menus {
+  --pm-bar1: #fffaf0; --pm-bar2: #f6eedd; --pm-bar0: #e7dcc4;
+  --pm-text: #1a1a1f; --pm-link: #7a2e00; --pm-linkbg: #fffaf0;
+  --pm-border: #c9bfa6; --pm-shadow: rgba(80, 60, 30, .2);
+}
+#pascal-menus .pm-bar {
+  display: flex !important; justify-content: center; align-items: center; flex-wrap: wrap;
+  gap: .4rem; margin: 0 !important; padding: .55rem .6rem; box-sizing: border-box; width: 100%;
+  border-bottom: 2px solid var(--pm-border);
+  font-family: var(--pm-font, 'Special Elite', Georgia, serif) !important; line-height: 1.4;
+}
+#pascal-menus .pm-main { background: var(--pm-bar1) !important; }
+#pascal-menus .pm-social { background: var(--pm-bar2) !important; border-radius: 0 0 60px 60px; }
+#pascal-menus .pm-tools {
+  background: linear-gradient(0deg, var(--pm-bar0), var(--pm-bar1)) !important;
+  box-shadow: 0 2px 10px var(--pm-shadow);  /* pas collante : les pages outils ont déjà leur barre collante en haut */
+}
+#pascal-menus ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+#pascal-menus li { margin: 0; padding: 0; }
+#pascal-menus a, #pascal-menus button {
+  display: inline-flex; align-items: center; gap: .35rem; margin: 0;
+  font: inherit; font-size: .9rem; font-weight: 700; line-height: 1.4; letter-spacing: normal;
+  padding: .36rem .7rem; border-radius: 8px; border: 1px solid var(--pm-border); box-shadow: none;
+  cursor: pointer; white-space: nowrap; text-decoration: none !important;
+  color: var(--pm-link) !important; background: var(--pm-linkbg) !important;
+  transition: transform .18s ease, filter .18s ease;
+}
+#pascal-menus .pm-tools a, #pascal-menus .pm-tools button { color: var(--pm-text) !important; background: var(--pm-bar2) !important; }
+#pascal-menus a:hover, #pascal-menus button:hover { transform: translateY(-2px); filter: brightness(1.12); }
+#pascal-menus a:focus-visible, #pascal-menus button:focus-visible { outline: 2px solid var(--pm-link); outline-offset: 2px; }
+#pascal-menus .pm-main .pm-active { color: #14141a !important; background: linear-gradient(135deg, #ff2e4d, #ffcf4d) !important; border-color: #ff2e4d; }
+#pascal-menus .pm-tools .pm-music {
+  color: #14141a !important; border-color: transparent; font-weight: 800;
+  background: linear-gradient(90deg, #ff2e4d, #ffcf4d, #1fd6c5, #ff2e4d) !important; background-size: 300% 100% !important;
+  animation: pm-flow 6s linear infinite;
+}
+@keyframes pm-flow { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+#pascal-menus .pm-social svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+/* Accueil csstools : au-delà de 768px, cloche et menu ☰ sont fixés en haut à droite -> la 1re barre leur laisse la place */
+@media (min-width: 769px) { body:has(#sbTab) #pascal-menus .pm-main { padding-inline: 125px; } }
+@media (prefers-reduced-motion: reduce) {
+  #pascal-menus .pm-tools .pm-music { animation: none; }
+  #pascal-menus a, #pascal-menus button { transition: none; }
+}

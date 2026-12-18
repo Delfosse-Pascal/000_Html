@@ -1,0 +1,73 @@
+# --- Profondeur : dossiers de 1er niveau gardés, tout sous-dossier plus profond ignoré ---
+# Exemple ignoré : animations/fonts/
+/*/*/
+
+# --- Images ---
+*.png
+*.jpg
+*.jpeg
+*.jfif
+*.gif
+*.webp
+*.avif
+*.bmp
+*.tif
+*.tiff
+*.ico
+*.svg
+*.heic
+*.psd
+
+# --- PDF ---
+*.pdf
+
+# --- Vidéos ---
+*.mp4
+*.m4v
+*.webm
+*.mov
+*.avi
+*.mkv
+*.wmv
+*.flv
+*.mpg
+*.mpeg
+
+# --- Archives ---
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.tgz
+*.bz2
+*.xz
+*.iso
+
+# --- Musique / audio ---
+*.mp3
+*.wav
+*.ogg
+*.oga
+*.flac
+*.m4a
+*.aac
+*.wma
+*.opus
+*.mid
+*.midi
+
+# --- Livres numériques ---
+*.epub
+*.mobi
+*.azw
+*.azw3
+*.fb2
+*.djvu
+*.cbz
+*.cbr
+
+# --- Système ---
+Thumbs.db
+desktop.ini
+.DS_Store
