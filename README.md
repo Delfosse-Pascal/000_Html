@@ -106,26 +106,18 @@ Les fichiers suivants sont exclus par le [`.gitignore`](.gitignore) :
   outil. Les outils fonctionnent normalement, mais avec une police de secours du système.
   Seul l'accueil garde ses polices.
 
-## Régénération
+## Modifier les pages
 
-Les pages sont produites à partir de la copie du site faite avec Cyotek WebCopy. Les
-scripts se trouvent dans le dossier `_tools` du dossier parent et ne font pas partie de
-ce dépôt :
+Les pages ont été produites une fois pour toutes à partir de la copie du site faite avec
+Cyotek WebCopy, par des scripts de génération et de traduction. Ces scripts et la copie
+d'origine ne sont plus conservés. Pour faire une modification, éditez directement les
+fichiers HTML.
 
-```
-python -I _tools/make_drawers.py . --accueil index
-python -I _tools/traduire.py apply 000_Html
-```
-
-- **`garder.txt`** donne la liste des outils gardés et l'accueil.
-- **`make_drawers.py`** crée les dossiers, copie les dépendances et réécrit les liens. Il
-  retire aussi les traceurs et les liens « À propos », et injecte le correctif de
-  contraste et les menus.
-- **`traduire.py`** applique la traduction française à partir des dictionnaires `fr.json`
-  et `fr_js.json`.
-
-Le lecteur `musique/index.html` est écrit à la main. Il faut le refaire si vous ajoutez
-des morceaux.
+- **Menus du haut** : `menus-pascal.css` (apparence) et `menus-pascal.js` (liens, icônes,
+  boutons). Ces deux fichiers sont partagés par toutes les pages.
+- **Correctif de contraste** : la balise `<style id="fr-contraste">` dans chaque page.
+- **Lecteur de musique** : `musique/index.html` est écrit à la main. Ajoutez une ligne
+  `<figure class="card">…</figure>` par nouveau morceau.
 
 ## Crédits
 
